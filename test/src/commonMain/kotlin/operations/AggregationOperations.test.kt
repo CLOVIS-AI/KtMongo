@@ -41,6 +41,7 @@ data class AggregationCountResult(val count: Int)
 data class AggregationGroupResult(
 	val _id: ObjectId? = null,
 	val total: Int = 0,
+	val ages: List<Int> = emptyList(),
 )
 
 fun SuiteDsl.verifyAggregationOperations(
@@ -202,6 +203,22 @@ fun SuiteDsl.verifyAggregationOperations(
 			}
 			.first()
 		check(result.total == 60)
+	}
+
+	test("Aggregate with group push") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 10),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::ages push AggregationOperationsUser::age
+			}
+			.first()
+		check(result.ages == listOf(10, 10, 30))
 	}
 
 	test("toString representation of a complex aggregation") {

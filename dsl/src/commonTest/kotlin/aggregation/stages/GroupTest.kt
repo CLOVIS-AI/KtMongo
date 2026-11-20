@@ -174,6 +174,31 @@ val GroupTest by multiContextSuite {
 			""".trimIndent())
 	}
 
+	test($$"Simple $group with $push") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::totals push Score::score.toDouble()
+			}
+			.also {
+				@Suppress("unused")
+				val _: Pipeline<Results> = it // Won't compile if 'group' stops changing the type automatically to Results
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"totals": {
+								"$push": {
+									"$toDouble": "$score"
+								}
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
 	test($$"Simple $group with _id") {
 		TestPipeline<Score>()
 			.group {

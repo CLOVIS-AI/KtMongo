@@ -38,6 +38,7 @@ import opensavvy.ktmongo.dsl.tree.AbstractCompoundBsonNode
  *
  * Array operators:
  * - [`$addToSet`][ArrayValueAccumulators.addToSet]
+ * - [`$push`][ArrayValueAccumulators.push]
  *
  * @see Value Representation of an aggregation value.
  * @see AggregationOperators Learn more about regular aggregation operators.

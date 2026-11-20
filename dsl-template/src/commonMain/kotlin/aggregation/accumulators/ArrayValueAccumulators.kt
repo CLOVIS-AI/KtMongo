@@ -76,6 +76,51 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	}
 
 	// endregion
+	// region $push
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The values are in the order of the documents entering the group, so sort the documents first if the order
+	 * matters.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates unique values.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <T> Field<Into, Collection<@kotlin.internal.Exact T>>.push(value: Value<From, T>) {
+		accept(SimpleValueAccumulator(value, this.path, "push", context))
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SimpleValueAccumulator(
