@@ -199,6 +199,25 @@ val GroupTest by multiContextSuite {
 			""".trimIndent())
 	}
 
+	test($$"Simple $group with $first") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::topic first of(Score::topic)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"topic": {
+								"$first": "$topic"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
 	test($$"Simple $group with _id") {
 		TestPipeline<Score>()
 			.group {

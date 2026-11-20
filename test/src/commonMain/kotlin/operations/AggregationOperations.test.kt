@@ -42,6 +42,7 @@ data class AggregationGroupResult(
 	val _id: ObjectId? = null,
 	val total: Int = 0,
 	val ages: List<Int> = emptyList(),
+	val name: String? = null,
 )
 
 fun SuiteDsl.verifyAggregationOperations(
@@ -219,6 +220,22 @@ fun SuiteDsl.verifyAggregationOperations(
 			}
 			.first()
 		check(result.ages == listOf(10, 10, 30))
+	}
+
+	test("Aggregate with group first") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::name first AggregationOperationsUser::name
+			}
+			.first()
+		check(result.name == "Bob")
 	}
 
 	test("toString representation of a complex aggregation") {
