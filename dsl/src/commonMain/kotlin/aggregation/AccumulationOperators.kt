@@ -48,6 +48,7 @@ import opensavvy.ktmongo.dsl.tree.AbstractCompoundBsonNode
  * - [`$first`][SelectionValueAccumulators.first]
  * - [`$last`][SelectionValueAccumulators.last]
  * - [`$max`][SelectionValueAccumulators.max]
+ * - [`$min`][SelectionValueAccumulators.min]
  *
  * @see Value Representation of an aggregation value.
  * @see AggregationOperators Learn more about regular aggregation operators.

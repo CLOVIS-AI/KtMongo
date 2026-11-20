@@ -1012,6 +1012,320 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	}
 
 	// endregion
+	// region $min
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.min(value: Value<From, V>) {
+		accept(SelectionValueAccumulator(value, this.path, "min", context))
+	}
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@kotlin.jvm.JvmName("minByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.min(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@kotlin.jvm.JvmName("minPropertyReceiverByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.min(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		this.field.min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@kotlin.jvm.JvmName("minByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.min(value: kotlin.reflect.KProperty1<From, V>) =
+		min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@kotlin.jvm.JvmName("minPropertyReceiverByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.min(value: kotlin.reflect.KProperty1<From, V>) =
+		this.field.min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> Field<Into, @kotlin.internal.Exact V>.min(value: V) =
+		min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.min(value: V) =
+		this.field.min(of(value))
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.min(value: Value<From, V>) {
+		return this.field.min(value)
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SelectionValueAccumulator(

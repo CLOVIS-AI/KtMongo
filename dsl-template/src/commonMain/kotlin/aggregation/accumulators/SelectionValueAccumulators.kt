@@ -165,6 +165,48 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	}
 
 	// endregion
+	// region $min
+
+	/**
+	 * Selects the smallest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class YoungestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         YoungestAgeByCity::_id set User::cityName
+	 *         YoungestAgeByCity::age min User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/min/)
+	 *
+	 * @see max Selects the largest value.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.min(value: Value<From, V>) {
+		accept(SelectionValueAccumulator(value, this.path, "min", context))
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SelectionValueAccumulator(

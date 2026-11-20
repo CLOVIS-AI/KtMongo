@@ -44,6 +44,7 @@ data class AggregationGroupResult(
 	val ages: List<Int> = emptyList(),
 	val name: String? = null,
 	val oldest: Int? = null,
+	val youngest: Int? = null,
 )
 
 fun SuiteDsl.verifyAggregationOperations(
@@ -268,6 +269,21 @@ fun SuiteDsl.verifyAggregationOperations(
 			}
 			.first()
 		check(result.oldest == 30)
+	}
+
+	test("Aggregate with group min") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.group {
+				AggregationGroupResult::youngest min AggregationOperationsUser::age
+			}
+			.first()
+		check(result.youngest == 10)
 	}
 
 	test("toString representation of a complex aggregation") {

@@ -43,6 +43,7 @@ val GroupTest by multiContextSuite {
 		val topic: String,
 		val average: Int,
 		val max: Int,
+		val min: Int,
 		val total: Int,
 		val totals: List<Double>,
 	)
@@ -249,6 +250,25 @@ val GroupTest by multiContextSuite {
 							"_id": null,
 							"max": {
 								"$max": "$score"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $min") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::min min of(Score::score)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"min": {
+								"$min": "$score"
 							}
 						}
 					}
