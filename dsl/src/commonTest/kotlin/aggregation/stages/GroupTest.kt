@@ -237,6 +237,25 @@ val GroupTest by multiContextSuite {
 			""".trimIndent())
 	}
 
+	test($$"Simple $group with $max") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::max max of(Score::score)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"max": {
+								"$max": "$score"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
 	test($$"Simple $group with _id") {
 		TestPipeline<Score>()
 			.group {

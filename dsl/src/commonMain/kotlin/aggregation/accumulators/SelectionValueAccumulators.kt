@@ -714,6 +714,304 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	}
 
 	// endregion
+	// region $max
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.max(value: Value<From, V>) {
+		accept(SelectionValueAccumulator(value, this.path, "max", context))
+	}
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@kotlin.jvm.JvmName("maxByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.max(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@kotlin.jvm.JvmName("maxPropertyReceiverByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.max(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		this.field.max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@kotlin.jvm.JvmName("maxByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.max(value: kotlin.reflect.KProperty1<From, V>) =
+		max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@kotlin.jvm.JvmName("maxPropertyReceiverByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.max(value: kotlin.reflect.KProperty1<From, V>) =
+		this.field.max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> Field<Into, @kotlin.internal.Exact V>.max(value: V) =
+		max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.max(value: V) =
+		this.field.max(of(value))
+
+	/**
+	 * Selects the largest [value] of the group.
+	 *
+	 * Values of different types are compared in the [BSON comparison order](https://www.mongodb.com/docs/manual/reference/bson-type-comparison-order/).
+	 * Documents in which [value] is `null` or missing are ignored; if it is in all of them, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestAgeByCity(
+	 *     val _id: String, // City name
+	 *     val age: Int,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .group {
+	 *         OldestAgeByCity::_id set User::cityName
+	 *         OldestAgeByCity::age max User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.max(value: Value<From, V>) {
+		return this.field.max(value)
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SelectionValueAccumulator(
