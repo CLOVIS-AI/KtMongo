@@ -27,6 +27,7 @@ dependencies {
 	dokka(projects.bsonMultiplatform)
 	dokka(projects.dsl)
 	dokka(projects.driverApi)
+	dokka(projects.driverSyncApi)
 	dokka(projects.driverSharedOfficial)
 	dokka(projects.driverSharedKmongo)
 	dokka(projects.driverSync)
