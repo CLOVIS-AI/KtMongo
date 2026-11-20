@@ -2385,7 +2385,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see isIn Selects documents for which the field is within a range of values
 	 */
 	@Suppress("INVISIBLE_REFERENCE")
-	fun <@kotlin.internal.OnlyInputTypes V> Field<T, V>.isOneOf(values: List<V>, type: KType) {
+	fun <@kotlin.internal.OnlyInputTypes V> Field<T, V>.isOneOf(values: Collection<V>, type: KType) {
 		this.invoke({ isOneOf(values) }, type)
 	}
 
@@ -2414,7 +2414,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see isIn Selects documents for which the field is within a range of values
 	 */
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
-	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> Field<T, V>.isOneOf(values: List<V>) {
+	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> Field<T, V>.isOneOf(values: Collection<V>) {
 		this.isOneOf(values, typeOf<V>())
 	}
 
@@ -2443,7 +2443,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see isIn Selects documents for which the field is within a range of values
 	 */
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
-	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> kotlin.reflect.KProperty1<T, V>.isOneOf(values: List<V>) {
+	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> kotlin.reflect.KProperty1<T, V>.isOneOf(values: Collection<V>) {
 		return this.field.isOneOf(values)
 	}
 
@@ -2531,7 +2531,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see ne
 	 */
 	@Suppress("INVISIBLE_REFERENCE")
-	fun <@kotlin.internal.OnlyInputTypes V> Field<T, V>.isNotOneOf(values: List<V>, type: KType) {
+	fun <@kotlin.internal.OnlyInputTypes V> Field<T, V>.isNotOneOf(values: Collection<V>, type: KType) {
 		this.invoke({ isNotOneOf(values) }, type)
 	}
 
@@ -2561,7 +2561,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see ne
 	 */
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
-	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> Field<T, V>.isNotOneOf(values: List<V>) {
+	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> Field<T, V>.isNotOneOf(values: Collection<V>) {
 		this.isNotOneOf(values, typeOf<V>())
 	}
 
@@ -2591,7 +2591,7 @@ interface FilterQuery<T> : CompoundBsonNode, FieldDsl {
 	 * @see ne
 	 */
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
-	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> kotlin.reflect.KProperty1<T, V>.isNotOneOf(values: List<V>) {
+	final inline infix fun <@kotlin.internal.OnlyInputTypes reified V> kotlin.reflect.KProperty1<T, V>.isNotOneOf(values: Collection<V>) {
 		return this.field.isNotOneOf(values)
 	}
 

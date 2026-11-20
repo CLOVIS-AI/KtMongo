@@ -116,6 +116,21 @@ val ComparisonFilterTest by multiContextSuite {
 				}
 			""".trimIndent()
 		}
+
+		test("With a set") {
+			filter {
+				User::name isOneOf setOf("Alfred", "Arthur")
+			} shouldBeBson $$"""
+				{
+					"name": {
+						"$in": [
+							"Alfred",
+							"Arthur"
+						]
+					}
+				}
+			""".trimIndent()
+		}
 	}
 
 	suite($$"Operator $isNotOneOf") {
@@ -156,6 +171,21 @@ val ComparisonFilterTest by multiContextSuite {
 							"Alfred",
 							"Arthur",
 							"Annabelle"
+						]
+					}
+				}
+			""".trimIndent()
+		}
+
+		test("With a set") {
+			filter {
+				User::name isNotOneOf setOf("Alfred", "Arthur")
+			} shouldBeBson $$"""
+				{
+					"name": {
+						"$nin": [
+							"Alfred",
+							"Arthur"
 						]
 					}
 				}
