@@ -79,6 +79,52 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	}
 
 	// endregion
+	// region $last
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.last(value: Value<From, V>) {
+		accept(SelectionValueAccumulator(value, this.path, "last", context))
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SelectionValueAccumulator(

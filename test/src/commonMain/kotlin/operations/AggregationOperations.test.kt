@@ -238,6 +238,22 @@ fun SuiteDsl.verifyAggregationOperations(
 		check(result.name == "Bob")
 	}
 
+	test("Aggregate with group last") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::name last AggregationOperationsUser::name
+			}
+			.first()
+		check(result.name == "Alice")
+	}
+
 	test("toString representation of a complex aggregation") {
 		val request = collection().aggregate()
 			.sort { ascending(AggregationOperationsUser::age) }

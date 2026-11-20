@@ -368,6 +368,352 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	}
 
 	// endregion
+	// region $last
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.last(value: Value<From, V>) {
+		accept(SelectionValueAccumulator(value, this.path, "last", context))
+	}
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@kotlin.jvm.JvmName("lastByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.last(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@kotlin.jvm.JvmName("lastPropertyReceiverByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.last(value: opensavvy.ktmongo.dsl.path.Field<From, V>) =
+		this.field.last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@kotlin.jvm.JvmName("lastByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> Field<Into, @kotlin.internal.Exact V>.last(value: kotlin.reflect.KProperty1<From, V>) =
+		last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@kotlin.jvm.JvmName("lastPropertyReceiverByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.last(value: kotlin.reflect.KProperty1<From, V>) =
+		this.field.last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> Field<Into, @kotlin.internal.Exact V>.last(value: V) =
+		last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.last(value: V) =
+		this.field.last(of(value))
+
+	/**
+	 * Selects [value] in the last document of the group.
+	 *
+	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
+	 * not specified.
+	 *
+	 * If the last document doesn't have the field, `null` is selected.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val name: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class OldestByCity(
+	 *     val _id: String, // City name
+	 *     val name: String,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         OldestByCity::_id set User::cityName
+	 *         OldestByCity::name last User::name
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/last/)
+	 *
+	 * @see first Selects the value in the first document.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <V> kotlin.reflect.KProperty1<Into, @kotlin.internal.Exact V>.last(value: Value<From, V>) {
+		return this.field.last(value)
+	}
+
+	// endregion
 
 	@LowLevelApi
 	private class SelectionValueAccumulator(
