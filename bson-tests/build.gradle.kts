@@ -37,7 +37,6 @@ kotlin {
 	macosArm64()
 	iosArm64()
 	iosSimulatorArm64()
-	watchosArm32()
 	watchosArm64()
 	watchosSimulatorArm64()
 	tvosArm64()
@@ -74,7 +73,7 @@ library {
 
 powerAssert {
 	functions = listOf("kotlin.check")
-	includedSourceSets = listOf("commonMain", "jvmMain", "jsMain", "iosArm64Main", "iosSimulatorArm64Main", "iosX64Main", "linuxArm64Main", "linuxX64Main", "macosArm64Main", "macosX64Main", "mingwX64Main", "tvosArm64Main", "tvosSimulatorArm64Main", "tvosX64Main", "wasmJsMain", "watchosArm32Main", "watchosArm64Main", "watchosSimulatorArm64Main", "watchosX64Main")
+	includedSourceSets = listOf("commonMain", "jvmMain", "jsMain", "iosArm64Main", "iosSimulatorArm64Main", "linuxArm64Main", "linuxX64Main", "macosArm64Main", "mingwX64Main", "tvosArm64Main", "tvosSimulatorArm64Main", "wasmJsMain", "watchosArm64Main", "watchosSimulatorArm64Main")
 }
 
 tasks.withType<AbstractTestTask> {
