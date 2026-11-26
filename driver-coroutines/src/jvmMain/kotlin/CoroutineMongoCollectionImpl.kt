@@ -131,8 +131,8 @@ private class CoroutineMongoCollectionImpl<Document : Any>(
 		model.filter.filter()
 
 		return inner
-			.withReadConcern(model.options.readReadConcern())
-			.withReadPreference(model.options.readReadPreference())
+			.withReadConcern(model.options)
+			.withReadPreference(model.options)
 			.find(factory.buildDocument(model.filter).raw)
 			.limit(model.options.readLimit())
 			.skip(model.options.readSkip())
@@ -694,6 +694,22 @@ private fun <Document : Any> MongoCollection<Document>.withWriteConcern(option: 
 		?: return this
 
 	return this.withWriteConcern(concern.toJava())
+}
+
+@LowLevelApi
+private fun <Document : Any> MongoCollection<Document>.withReadConcern(option: HasReadConcern): MongoCollection<Document> {
+	val concern = option.option<ReadConcernOption>()?.concern
+		?: return this
+
+	return this.withReadConcern(concern.toJava())
+}
+
+@LowLevelApi
+private fun <Document : Any> MongoCollection<Document>.withReadPreference(option: HasReadPreference): MongoCollection<Document> {
+	val preference = option.option<ReadPreferenceOption>()?.concern
+		?: return this
+
+	return this.withReadPreference(preference.toJava())
 }
 
 @LowLevelApi
