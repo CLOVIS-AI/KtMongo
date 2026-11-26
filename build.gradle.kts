@@ -49,6 +49,7 @@ dependencies {
 	library(projects.bsonTests)
 	library(projects.dsl)
 	library(projects.driverApi)
+	library(projects.driverSyncApi)
 	library(projects.driverSharedOfficial)
 	library(projects.driverSharedKmongo)
 	library(projects.driverSync)
