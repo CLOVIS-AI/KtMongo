@@ -26,6 +26,7 @@ import opensavvy.ktmongo.dsl.KtMongoDsl
 import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.aggregation.AccumulationOperators
 import opensavvy.ktmongo.dsl.aggregation.Value
+import opensavvy.ktmongo.dsl.aggregation.stages.HasSort
 import opensavvy.ktmongo.dsl.path.Field
 import opensavvy.ktmongo.dsl.path.Path
 import opensavvy.ktmongo.dsl.tree.AbstractBsonNode
@@ -43,8 +44,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -74,6 +75,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
@@ -84,8 +87,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -115,6 +118,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@kotlin.jvm.JvmName("firstByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -125,8 +130,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -156,6 +161,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@kotlin.jvm.JvmName("firstPropertyReceiverByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -166,8 +173,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -197,6 +204,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@kotlin.jvm.JvmName("firstByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -207,8 +216,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -238,6 +247,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@kotlin.jvm.JvmName("firstPropertyReceiverByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -248,8 +259,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -279,6 +290,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@kotlin.internal.LowPriorityInOverloadResolution
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -289,8 +302,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -320,6 +333,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
@@ -329,8 +344,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the first document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is first is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the first document doesn't have the field, `null` is selected.
 	 *
@@ -360,6 +375,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/first/)
+	 *
+	 * @see last Selects the value in the last document.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
@@ -373,8 +390,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -416,8 +433,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -459,8 +476,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -502,8 +519,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -545,8 +562,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -588,8 +605,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -631,8 +648,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -673,8 +690,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	/**
 	 * Selects [value] in the last document of the group.
 	 *
-	 * The documents are in the order they enter the group, so sort them first: otherwise, which document is last is
-	 * not specified.
+	 * This operator should only be used when the pipeline has a specific order, for example following the
+	 * [`sort` stage][HasSort.sort].
 	 *
 	 * If the last document doesn't have the field, `null` is selected.
 	 *
@@ -746,6 +763,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
@@ -783,6 +802,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@kotlin.jvm.JvmName("maxByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -820,6 +841,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@kotlin.jvm.JvmName("maxPropertyReceiverByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -857,6 +880,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@kotlin.jvm.JvmName("maxByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -894,6 +919,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@kotlin.jvm.JvmName("maxPropertyReceiverByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -931,6 +958,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@kotlin.internal.LowPriorityInOverloadResolution
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -968,6 +997,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
@@ -1004,6 +1035,8 @@ interface SelectionValueAccumulators<From : Any, Into : Any> : ValueAccumulators
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/max/)
+	 *
+	 * @see min Selects the smallest value.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")

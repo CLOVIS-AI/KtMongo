@@ -23,6 +23,7 @@ import opensavvy.ktmongo.dsl.KtMongoDsl
 import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.aggregation.AccumulationOperators
 import opensavvy.ktmongo.dsl.aggregation.Value
+import opensavvy.ktmongo.dsl.aggregation.stages.HasSort
 import opensavvy.ktmongo.dsl.path.Field
 import opensavvy.ktmongo.dsl.path.Path
 import opensavvy.ktmongo.dsl.tree.AbstractBsonNode
@@ -68,6 +69,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
@@ -83,8 +86,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 *
 	 * Duplicate values are kept.
 	 *
-	 * The values are in the order of the documents entering the group, so sort the documents first if the order
-	 * matters.
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
 	 *
 	 * ### Example
 	 *
@@ -112,7 +115,7 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
 	 *
-	 * @see addToSet Accumulates unique values.
+	 * @see addToSet Accumulates into an array, removing duplicates.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
