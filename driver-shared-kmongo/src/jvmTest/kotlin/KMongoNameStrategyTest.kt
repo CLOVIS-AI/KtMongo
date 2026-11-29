@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, OpenSavvy and contributors.
+ * Copyright (c) 2025-2026, OpenSavvy and contributors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -18,9 +18,7 @@ package opensavvy.ktmongo.utils.kmongo
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
-import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.path.FieldDsl
-import opensavvy.ktmongo.dsl.path.PropertyNameStrategy
 import opensavvy.prepared.runner.testballoon.preparedSuite
 import opensavvy.prepared.suite.prepared
 import org.bson.codecs.pojo.annotations.BsonId
@@ -32,11 +30,7 @@ data class NameStrategyProfile(val name: String)
 val KMongoNameStrategyTest by preparedSuite {
 
 	val fieldDsl by prepared {
-		object : FieldDsl {
-			@LowLevelApi
-			override val context: PropertyNameStrategy
-				get() = KMongoNameStrategy()
-		}
+		FieldDsl(KMongoNameStrategy())
 	}
 
 	test("BsonId") {
