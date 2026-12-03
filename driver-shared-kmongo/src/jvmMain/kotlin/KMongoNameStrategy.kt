@@ -38,7 +38,17 @@ class KMongoNameStrategy(
 			// Not great, but Kotlin can't have property names that contain dots, and KMongo doesn't provide any other API for this.
 			val segments = property.name.split('.')
 			return segments.drop(1).fold(Path(segments.first())) { parent, segment ->
-				parent / PathSegment.Field(segment)
+				val pathSegment = when {
+					segment == "$" -> PathSegment.Positional
+
+					segment == "$[]" -> PathSegment.AllPositional
+
+					segment.startsWith("$[") && segment.endsWith("]") ->
+						PathSegment.FilteredPositional(segment.substring(2, segment.lastIndex))
+
+					else -> segment.toIntOrNull()?.let { PathSegment.Indexed(it) } ?: PathSegment.Field(segment)
+				}
+				parent / pathSegment
 			}
 		}
 
