@@ -129,12 +129,8 @@ users.count(
 
 Both KMongo and KtMongo use the syntax `User::profile / Profile::name`.
 
-!!! danger
-    Although both libraries use the same syntax, they are implemented differently and do not recognize each other. Do not use the KMongo `/` operator in a KtMongo query, as it will result in an incorrect query. Using the KtMongo operator in a KMongo query will not compile.
-
-    The KMongo `/` operator needs to be explicitly imported. The KtMongo `/` operator is only available within a KtMongo command's DSL and doesn't need an import.
-
-    You can follow the progress of lifting this restriction [here](https://gitlab.com/opensavvy/ktmongo/-/work_items/96).
+KtMongo supports KMongo's operators using the compatibility modules.
+However, KMongo does not support KtMongo's operators (compilation error).
 
 ### Unsafe nested documents
 

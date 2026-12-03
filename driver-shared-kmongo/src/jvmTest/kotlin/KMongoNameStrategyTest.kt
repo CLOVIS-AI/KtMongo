@@ -14,14 +14,22 @@
  * limitations under the License.
  */
 
+@file:OptIn(LowLevelApi::class)
+
 package opensavvy.ktmongo.utils.kmongo
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.path.FieldDsl
+import opensavvy.ktmongo.dsl.path.Path
+import opensavvy.ktmongo.dsl.path.PathSegment
+import opensavvy.ktmongo.dsl.path.div
 import opensavvy.prepared.runner.testballoon.preparedSuite
 import opensavvy.prepared.suite.prepared
 import org.bson.codecs.pojo.annotations.BsonId
+import org.litote.kmongo.div
+import kotlin.reflect.KProperty1
 import kotlin.reflect.jvm.javaField
 
 @Serializable
@@ -58,6 +66,42 @@ val KMongoNameStrategyTest by preparedSuite {
 
 		with(fieldDsl()) {
 			check((Test2::a / NameStrategyProfile::name).toString() == "foo.name")
+		}
+	}
+
+	suite("KMongo path operators") {
+		test("Nested property") {
+			data class Profile(
+				val name: String,
+			)
+
+			data class Test(
+				val profile: Profile,
+			)
+
+			// We're not in the KtMongo DSL, so this is a KMongo operator
+			val path: KProperty1<Test, String?> = Test::profile / Profile::name
+			// If we were in KtMongo, the type would be Field<>
+
+			check(KMongoNameStrategy().pathOf(path) == Path("profile") / PathSegment.Field("name"))
+		}
+
+		test("Deeply nested property") {
+			data class SubProfile(
+				val detail: String,
+			)
+
+			data class Profile(
+				val sub: SubProfile,
+			)
+
+			data class Test(
+				val profile: Profile,
+			)
+
+			val path: KProperty1<Test, String?> = Test::profile / Profile::sub / SubProfile::detail
+
+			check(KMongoNameStrategy().pathOf(path) == Path("profile") / PathSegment.Field("sub") / PathSegment.Field("detail"))
 		}
 	}
 

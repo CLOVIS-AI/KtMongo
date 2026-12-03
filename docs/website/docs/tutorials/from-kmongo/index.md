@@ -77,11 +77,6 @@ You can start using KtMongo just for the improved DSL and aggregation support wi
 
 If you do want to migrate, we recommend migrating each repository class to KtMongo one at a time, little by little, over the course of multiple releases. This ensures the migration can be done at your own pace, without slowing down the rest of the development. **There is no need to feature-freeze during the migration!**
 
-!!! warning "Avoid mixing both libraries in a single request"
-	KtMongo and KMongo can be used together in the same project, but not in the same request. Although both libraries use the syntax `User::profile / Profile::name` and have many similar operators, they are distinct implementations that do not understand each other.
-
-	KtMongo operators are always used within a DSL block, in which they have resolution priority.
-
 ## Query DSL and optional filters
 
 As we have seen above, the main difference KtMongo makes is to replace `vararg`-based functions by DSLs. This approach brings a few benefits.
