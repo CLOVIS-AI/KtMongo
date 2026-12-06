@@ -435,6 +435,131 @@ interface TypeValueOperators : ValueOperators {
 	}
 
 	/**
+	 * Returns the size of the specified string value in bytes.
+	 *
+	 * If the value resolves to `null`, this operator returns `null`. Strings are measured by their UTF-8 encoded size.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Document(
+	 *     val text: String,
+	 *     val size: Int?,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .project {
+	 *         Document::size set Document::text.binarySize
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/binarysize)
+	 */
+	@OptIn(LowLevelApi::class)
+	val <R : Any> Value<R, String?>.binarySize: Value<R, Int?>
+		get() = BinarySizeValue(context, this)
+
+	/**
+	 * Returns the size of the specified string value in bytes.
+	 *
+	 * If the value resolves to `null`, this operator returns `null`. Strings are measured by their UTF-8 encoded size.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Document(
+	 *     val text: String,
+	 *     val size: Int?,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .project {
+	 *         Document::size set Document::text.binarySize
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/binarysize)
+	 */
+	@OptIn(LowLevelApi::class)
+	val <R : Any> opensavvy.ktmongo.dsl.path.Field<R, String?>.binarySize: Value<R, Int?>
+		get() = of(this).binarySize
+
+	/**
+	 * Returns the size of the specified string value in bytes.
+	 *
+	 * If the value resolves to `null`, this operator returns `null`. Strings are measured by their UTF-8 encoded size.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Document(
+	 *     val text: String,
+	 *     val size: Int?,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .project {
+	 *         Document::size set Document::text.binarySize
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/binarysize)
+	 */
+	@OptIn(LowLevelApi::class)
+	val <R : Any> kotlin.reflect.KProperty1<R, String?>.binarySize: Value<R, Int?>
+		get() = of(this).binarySize
+
+	/**
+	 * Returns the size of the specified string value in bytes.
+	 *
+	 * If the value resolves to `null`, this operator returns `null`. Strings are measured by their UTF-8 encoded size.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Document(
+	 *     val text: String,
+	 *     val size: Int?,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .project {
+	 *         Document::size set Document::text.binarySize
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/binarysize)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@Suppress("INVISIBLE_REFERENCE")
+	@OptIn(LowLevelApi::class)
+	val String?.binarySize: Value<Any, Int?>
+		get() = of(this).binarySize
+
+	@LowLevelApi
+	private class BinarySizeValue<Root : Any>(
+		context: BsonContext,
+		private val value: Value<Root, *>,
+	) : Value<Root, Int?>, AbstractValue<Root, Int?>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				write("\$binarySize") {
+					value.writeTo(this)
+				}
+			}
+		}
+	}
+
+	/**
 	 * Converts this value to a [BsonType.Boolean].
 	 *
 	 * ### Conversion algorithm

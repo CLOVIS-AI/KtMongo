@@ -122,6 +122,7 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  * - [`$replaceOne`][StringValueOperators.replaceFirst]
  * - [`$rtrim`][StringValueOperators.trimEnd]
  * - [`$split`][StringValueOperators.split]
+ * - [`$binarySize`][TypeValueOperators.binarySize]
  * - [`$strLenBytes`][StringValueOperators.lengthUTF8]
  * - [`$strLenCP`][StringValueOperators.length]
  * - [`$substrBytes`][StringValueOperators.substringUTF8]
