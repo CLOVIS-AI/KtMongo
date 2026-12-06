@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2025, OpenSavvy and contributors.
+ * Copyright (c) 2025-2026, OpenSavvy and contributors.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -19,7 +19,9 @@ package opensavvy.ktmongo.utils.kmongo
 import kotlinx.serialization.SerialName
 import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.path.Path
+import opensavvy.ktmongo.dsl.path.PathSegment
 import opensavvy.ktmongo.dsl.path.PropertyNameStrategy
+import opensavvy.ktmongo.dsl.path.div
 import org.bson.codecs.pojo.annotations.BsonId
 import org.litote.kmongo.property.KPropertyPath
 import kotlin.reflect.KProperty1
@@ -29,9 +31,26 @@ import kotlin.reflect.jvm.javaField
 class KMongoNameStrategy(
 	private val default: PropertyNameStrategy = PropertyNameStrategy.Default,
 ) : PropertyNameStrategy {
+
 	@LowLevelApi
 	override fun pathOf(property: KProperty1<*, *>): Path {
-		require(property !is KPropertyPath) { "Attempted to generate a KtMongo Field from a KMongo KPropertyPath instance, which is not supported yet. Please avoid mixing KtMongo and KMongo property syntax (/).\nProperty: $property" }
+		if (property is KPropertyPath<*, *>) {
+			// Not great, but Kotlin can't have property names that contain dots, and KMongo doesn't provide any other API for this.
+			val segments = property.name.split('.')
+			return segments.drop(1).fold(Path(segments.first())) { parent, segment ->
+				val pathSegment = when {
+					segment == "$" -> PathSegment.Positional
+
+					segment == "$[]" -> PathSegment.AllPositional
+
+					segment.startsWith("$[") && segment.endsWith("]") ->
+						PathSegment.FilteredPositional(segment.substring(2, segment.lastIndex))
+
+					else -> segment.toIntOrNull()?.let { PathSegment.Indexed(it) } ?: PathSegment.Field(segment)
+				}
+				parent / pathSegment
+			}
+		}
 
 		val bsonId = property.javaField?.annotations?.filterIsInstance<BsonId>()?.firstOrNull()
 		val serialName = property.findAnnotation<SerialName>()

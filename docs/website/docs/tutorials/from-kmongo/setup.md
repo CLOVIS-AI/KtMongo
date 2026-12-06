@@ -63,11 +63,6 @@ users.asKtMongo().find {
 }
 ```
 
-!!! warning "Avoid mixing both libraries in a single request"
-    KtMongo and KMongo can be used together in the same project, but not in the same request. Although both libraries use the syntax `User::profile / Profile::name` and have many similar operators, they are distinct implementations that do not understand each other.
-
-	KtMongo operators are always used within a DSL block, in which they have resolution priority.
-
 If you want to use KtMongo only in place where its DSL is more advanced than KMongo's, you can call `.asKtMongo()` on each operation where you want to switch library.
 
 If you want to migrate, you can call `.asKtMongo()` early in your program (when instantiating collections) and inject KtMongo's types everywhere. Note that there is no reverse operation (get a KMongo type from a KtMongo type) due to a limitation of the official Kotlin driver.
