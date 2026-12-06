@@ -58,7 +58,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -90,7 +90,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -122,7 +122,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -154,7 +154,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -186,7 +186,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -218,7 +218,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -250,7 +250,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -281,7 +281,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance sum of(User::balance)
+	 *         Result::totalBalance sum User::balance
 	 *     }
 	 * ```
 	 *
@@ -318,7 +318,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -352,7 +352,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -386,7 +386,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -420,7 +420,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -454,7 +454,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -488,7 +488,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -522,7 +522,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -555,7 +555,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::totalBalance average of(User::balance)
+	 *         Result::totalBalance average User::balance
 	 *     }
 	 * ```
 	 *
@@ -592,7 +592,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -626,7 +626,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -660,7 +660,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -694,7 +694,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -728,7 +728,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -762,7 +762,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -796,7 +796,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -829,7 +829,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::medianBalance median of(User::balance)
+	 *         Result::medianBalance median User::balance
 	 *     }
 	 * ```
 	 *
@@ -866,7 +866,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -903,7 +903,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -940,7 +940,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -977,7 +977,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -1014,7 +1014,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -1051,7 +1051,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -1088,7 +1088,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *
@@ -1124,7 +1124,7 @@ interface ArithmeticValueAccumulators<From : Any, Into : Any> : ValueAccumulator
 	 *
 	 * users.aggregate()
 	 *     .group {
-	 *         Result::percentiles.percentiles(of(User::balance), 0.5, 0.75, 0.9, 0.95)
+	 *         Result::percentiles.percentiles(User::balance, 0.5, 0.75, 0.9, 0.95)
 	 *     }
 	 * ```
 	 *

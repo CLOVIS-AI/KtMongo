@@ -60,7 +60,7 @@ val SetTest by multiContextSuite {
 		test("Aggregation values") {
 			TestPipeline<Target>()
 				.set {
-					Target::deathDate.setIf(of(Target::isAlive), of(12))
+					Target::deathDate.setIf(Target::isAlive, 12)
 				}
 				.shouldBeBson($$"""
 					[
@@ -84,7 +84,7 @@ val SetTest by multiContextSuite {
 		test("Kotlin values") {
 			TestPipeline<Target>()
 				.set {
-					Target::deathDate.setIf(of(Target::isAlive), 12)
+					Target::deathDate.setIf(Target::isAlive, 12)
 				}
 				.shouldBeBson($$"""
 					[

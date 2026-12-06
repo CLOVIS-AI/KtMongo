@@ -54,8 +54,8 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  * ```kotlin
  * users.find {
  *     expr { // Use aggregation values in a regular find() request
- *         val maxScore = of(User::scores).max()
- *         maxScore lt of(15)
+ *         val maxScore = User::scores.max()
+ *         maxScore lt 15
  *     }
  * }
  * ```
@@ -64,7 +64,8 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  * { "expr": { "lt": [{ "$max": "$scores" }, { "$literal": 15 }] } }
  * ```
  *
- * As you can see, we use the [of][ValueOperators.of] method to convert from Kotlin values or from field names to aggregation values.
+ * Aggregation operators accept fields, property references, and raw Kotlin values directly. Use the [of][ValueOperators.of] operator
+ * when encountering overload resolution errors, for example with operators that accept varargs.
  * Because each side of an operator accepts an aggregation value, we can thus compare multiple fields from the same document,
  * use conditionals or other complex requests.
  *

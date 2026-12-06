@@ -52,7 +52,7 @@ interface HasUnset<Document : Any> : Pipeline<Document> {
 	 * val currentYear = 2025
 	 * users.updateManyWithPipeline {
 	 *     set {
-	 *         User::birthYear set (of(currentYear) - of(age))
+	 *         User::birthYear set (currentYear - User::age)
 	 *     }
 	 *     unset {
 	 *         exclude(User::age)

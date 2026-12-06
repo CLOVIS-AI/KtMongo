@@ -54,7 +54,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim()
+	 *         Document::text set Document::text.trim()
 	 *     }.toList()
 	 * ```
 	 *
@@ -80,7 +80,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim()
+	 *         Document::text set Document::text.trim()
 	 *     }.toList()
 	 * ```
 	 *
@@ -108,7 +108,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim()
+	 *         Document::text set Document::text.trim()
 	 *     }.toList()
 	 * ```
 	 *
@@ -136,7 +136,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim()
+	 *         Document::text set Document::text.trim()
 	 *     }.toList()
 	 * ```
 	 *
@@ -164,13 +164,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim('g', 'e')
+	 *         Document::text set Document::text.trim('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(' ', 'g', 'e')
+	 *         Document::text set Document::text.trim(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -195,13 +195,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim('g', 'e')
+	 *         Document::text set Document::text.trim('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(' ', 'g', 'e')
+	 *         Document::text set Document::text.trim(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -228,13 +228,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim('g', 'e')
+	 *         Document::text set Document::text.trim('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(' ', 'g', 'e')
+	 *         Document::text set Document::text.trim(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -261,13 +261,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim('g', 'e')
+	 *         Document::text set Document::text.trim('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(' ', 'g', 'e')
+	 *         Document::text set Document::text.trim(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -298,13 +298,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -332,13 +332,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -368,13 +368,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -404,13 +404,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -440,13 +440,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -476,13 +476,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -512,13 +512,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -548,13 +548,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -584,13 +584,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -620,13 +620,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -656,13 +656,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -692,13 +692,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -728,13 +728,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -765,13 +765,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -802,13 +802,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -839,13 +839,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of("ge"))
+	 *         Document::text set Document::text.trim(chars = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning and end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trim(chars = of(" ge"))
+	 *         Document::text set Document::text.trim(chars = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -877,7 +877,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart()
+	 *         Document::text set Document::text.trimStart()
 	 *     }.toList()
 	 * ```
 	 *
@@ -903,7 +903,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart()
+	 *         Document::text set Document::text.trimStart()
 	 *     }.toList()
 	 * ```
 	 *
@@ -931,7 +931,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart()
+	 *         Document::text set Document::text.trimStart()
 	 *     }.toList()
 	 * ```
 	 *
@@ -959,7 +959,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart()
+	 *         Document::text set Document::text.trimStart()
 	 *     }.toList()
 	 * ```
 	 *
@@ -987,13 +987,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart('g', 'e')
+	 *         Document::text set Document::text.trimStart('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimStart(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1018,13 +1018,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart('g', 'e')
+	 *         Document::text set Document::text.trimStart('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimStart(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1051,13 +1051,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart('g', 'e')
+	 *         Document::text set Document::text.trimStart('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimStart(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1084,13 +1084,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart('g', 'e')
+	 *         Document::text set Document::text.trimStart('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimStart(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1121,13 +1121,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1155,13 +1155,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1191,13 +1191,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1227,13 +1227,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1263,13 +1263,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1299,13 +1299,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1335,13 +1335,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1371,13 +1371,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1407,13 +1407,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1443,13 +1443,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1479,13 +1479,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1515,13 +1515,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1551,13 +1551,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1588,13 +1588,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1625,13 +1625,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1662,13 +1662,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of("ge"))
+	 *         Document::text set Document::text.trimStart(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the beginning
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimStart(characters = of(" ge"))
+	 *         Document::text set Document::text.trimStart(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1700,7 +1700,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd()
+	 *         Document::text set Document::text.trimEnd()
 	 *     }.toList()
 	 * ```
 	 *
@@ -1726,7 +1726,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd()
+	 *         Document::text set Document::text.trimEnd()
 	 *     }.toList()
 	 * ```
 	 *
@@ -1754,7 +1754,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd()
+	 *         Document::text set Document::text.trimEnd()
 	 *     }.toList()
 	 * ```
 	 *
@@ -1782,7 +1782,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd()
+	 *         Document::text set Document::text.trimEnd()
 	 *     }.toList()
 	 * ```
 	 *
@@ -1810,13 +1810,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd('g', 'e')
+	 *         Document::text set Document::text.trimEnd('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimEnd(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1841,13 +1841,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd('g', 'e')
+	 *         Document::text set Document::text.trimEnd('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimEnd(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1874,13 +1874,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd('g', 'e')
+	 *         Document::text set Document::text.trimEnd('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimEnd(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1907,13 +1907,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd('g', 'e')
+	 *         Document::text set Document::text.trimEnd('g', 'e')
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(' ', 'g', 'e')
+	 *         Document::text set Document::text.trimEnd(' ', 'g', 'e')
 	 *     }.toList()
 	 * ```
 	 *
@@ -1944,13 +1944,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -1978,13 +1978,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2014,13 +2014,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2050,13 +2050,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2086,13 +2086,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2122,13 +2122,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2158,13 +2158,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2194,13 +2194,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2230,13 +2230,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2266,13 +2266,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2302,13 +2302,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2338,13 +2338,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2374,13 +2374,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2411,13 +2411,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2448,13 +2448,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2485,13 +2485,13 @@ interface StringValueOperators : ValueOperators {
 	 * // Trim both 'g' and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of("ge"))
+	 *         Document::text set Document::text.trimEnd(characters = "ge")
 	 *     }.toList()
 	 *
 	 * // Trim space, 'g', and 'e' characters from the end
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).trimEnd(characters = of(" ge"))
+	 *         Document::text set Document::text.trimEnd(characters = " ge")
 	 *     }.toList()
 	 * ```
 	 *
@@ -2523,7 +2523,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).lowercase()
+	 *         Document::text set Document::text.lowercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2549,7 +2549,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).lowercase()
+	 *         Document::text set Document::text.lowercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2577,7 +2577,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).lowercase()
+	 *         Document::text set Document::text.lowercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2605,7 +2605,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).lowercase()
+	 *         Document::text set Document::text.lowercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2637,7 +2637,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).uppercase()
+	 *         Document::text set Document::text.uppercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2663,7 +2663,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).uppercase()
+	 *         Document::text set Document::text.uppercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2691,7 +2691,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).uppercase()
+	 *         Document::text set Document::text.uppercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2719,7 +2719,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).uppercase()
+	 *         Document::text set Document::text.uppercase()
 	 *     }.toList()
 	 * ```
 	 *
@@ -2763,7 +2763,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -2803,7 +2803,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -2843,7 +2843,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -2883,7 +2883,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -2925,7 +2925,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -2967,7 +2967,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -3009,7 +3009,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -3051,7 +3051,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::length set of(Document::text).length
+	 *         Document::length set Document::text.length
 	 *     }.toList()
 	 * ```
 	 *
@@ -3097,7 +3097,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3137,7 +3137,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3177,7 +3177,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3217,7 +3217,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3259,7 +3259,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3301,7 +3301,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3343,7 +3343,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3385,7 +3385,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::byteLength set of(Document::text).lengthUTF8
+	 *         Document::byteLength set Document::text.lengthUTF8
 	 *     }.toList()
 	 * ```
 	 *
@@ -3432,7 +3432,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3473,7 +3473,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3516,7 +3516,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3559,7 +3559,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3602,7 +3602,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3645,7 +3645,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3688,7 +3688,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3731,7 +3731,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3775,7 +3775,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3818,7 +3818,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3861,7 +3861,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3904,7 +3904,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3948,7 +3948,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -3991,7 +3991,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4035,7 +4035,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4079,7 +4079,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4122,7 +4122,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4165,7 +4165,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4208,7 +4208,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4251,7 +4251,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4294,7 +4294,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4337,7 +4337,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4380,7 +4380,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4423,7 +4423,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4466,7 +4466,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4509,7 +4509,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4552,7 +4552,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4595,7 +4595,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4638,7 +4638,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4681,7 +4681,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4724,7 +4724,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4767,7 +4767,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4810,7 +4810,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4853,7 +4853,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4896,7 +4896,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4939,7 +4939,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -4982,7 +4982,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5025,7 +5025,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5068,7 +5068,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5111,7 +5111,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5154,7 +5154,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5197,7 +5197,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5240,7 +5240,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5283,7 +5283,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5326,7 +5326,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5369,7 +5369,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5412,7 +5412,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5455,7 +5455,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5498,7 +5498,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5542,7 +5542,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5586,7 +5586,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5630,7 +5630,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5674,7 +5674,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5718,7 +5718,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5762,7 +5762,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5806,7 +5806,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5850,7 +5850,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5894,7 +5894,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5938,7 +5938,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -5982,7 +5982,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6026,7 +6026,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6070,7 +6070,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6114,7 +6114,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6158,7 +6158,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(startIndex = of(1), length = of(2))
+	 *         Document::text set Document::text.substring(startIndex = 1, length = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6200,7 +6200,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(1..2)
+	 *         Document::text set Document::text.substring(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6239,7 +6239,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(1..2)
+	 *         Document::text set Document::text.substring(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6280,7 +6280,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(1..2)
+	 *         Document::text set Document::text.substring(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6321,7 +6321,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substring(1..2)
+	 *         Document::text set Document::text.substring(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6370,7 +6370,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6413,7 +6413,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6458,7 +6458,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6503,7 +6503,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6548,7 +6548,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6593,7 +6593,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6638,7 +6638,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6683,7 +6683,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6729,7 +6729,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6774,7 +6774,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6819,7 +6819,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6864,7 +6864,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6910,7 +6910,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -6955,7 +6955,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7001,7 +7001,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7047,7 +7047,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7092,7 +7092,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7137,7 +7137,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7182,7 +7182,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7227,7 +7227,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7272,7 +7272,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7317,7 +7317,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7362,7 +7362,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7407,7 +7407,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7452,7 +7452,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7497,7 +7497,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7542,7 +7542,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7587,7 +7587,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7632,7 +7632,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7677,7 +7677,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7722,7 +7722,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7767,7 +7767,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7812,7 +7812,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7857,7 +7857,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7902,7 +7902,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7947,7 +7947,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -7992,7 +7992,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8037,7 +8037,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8082,7 +8082,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8127,7 +8127,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8172,7 +8172,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8217,7 +8217,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8262,7 +8262,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8307,7 +8307,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8352,7 +8352,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8397,7 +8397,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8442,7 +8442,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8487,7 +8487,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8532,7 +8532,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8578,7 +8578,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8624,7 +8624,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8670,7 +8670,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8716,7 +8716,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8762,7 +8762,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8808,7 +8808,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8854,7 +8854,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8900,7 +8900,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8946,7 +8946,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -8992,7 +8992,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9038,7 +9038,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9084,7 +9084,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9130,7 +9130,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9176,7 +9176,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9222,7 +9222,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(startIndex = of(1), byteCount = of(2))
+	 *         Document::text set Document::text.substringUTF8(startIndex = 1, byteCount = 2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9266,7 +9266,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(1..2)
+	 *         Document::text set Document::text.substringUTF8(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9307,7 +9307,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(1..2)
+	 *         Document::text set Document::text.substringUTF8(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9350,7 +9350,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(1..2)
+	 *         Document::text set Document::text.substringUTF8(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9393,7 +9393,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::text set of(Document::text).substringUTF8(1..2)
+	 *         Document::text set Document::text.substringUTF8(1..2)
 	 *     }.toList()
 	 * ```
 	 *
@@ -9431,7 +9431,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9461,7 +9461,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9493,7 +9493,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9525,7 +9525,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9557,7 +9557,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9589,7 +9589,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9621,7 +9621,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9653,7 +9653,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9685,7 +9685,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9717,7 +9717,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9749,7 +9749,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9781,7 +9781,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9813,7 +9813,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9846,7 +9846,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9879,7 +9879,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9912,7 +9912,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::cityState set of(Document::city).split(of(", "))
+	 *         Document::cityState set Document::city.split(", ")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9947,7 +9947,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -9976,7 +9976,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10007,7 +10007,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10038,7 +10038,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10069,7 +10069,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10100,7 +10100,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10131,7 +10131,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10162,7 +10162,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10194,7 +10194,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10225,7 +10225,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10256,7 +10256,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10287,7 +10287,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10319,7 +10319,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10350,7 +10350,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10382,7 +10382,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10414,7 +10414,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10445,7 +10445,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10476,7 +10476,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10507,7 +10507,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10538,7 +10538,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10569,7 +10569,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10600,7 +10600,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10631,7 +10631,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10662,7 +10662,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10693,7 +10693,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10724,7 +10724,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10755,7 +10755,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10786,7 +10786,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10817,7 +10817,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10848,7 +10848,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10879,7 +10879,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10910,7 +10910,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10941,7 +10941,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -10972,7 +10972,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11003,7 +11003,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11034,7 +11034,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11065,7 +11065,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11096,7 +11096,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11127,7 +11127,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11158,7 +11158,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11189,7 +11189,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11220,7 +11220,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11251,7 +11251,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11282,7 +11282,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11313,7 +11313,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11344,7 +11344,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11375,7 +11375,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11406,7 +11406,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11437,7 +11437,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11469,7 +11469,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11501,7 +11501,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11533,7 +11533,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11565,7 +11565,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11597,7 +11597,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11629,7 +11629,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11661,7 +11661,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11693,7 +11693,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11725,7 +11725,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11757,7 +11757,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11789,7 +11789,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11821,7 +11821,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11853,7 +11853,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11885,7 +11885,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11917,7 +11917,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replaceFirst(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replaceFirst(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11952,7 +11952,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -11981,7 +11981,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12012,7 +12012,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12043,7 +12043,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12074,7 +12074,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12105,7 +12105,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12136,7 +12136,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12167,7 +12167,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12199,7 +12199,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12230,7 +12230,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12261,7 +12261,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12292,7 +12292,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12324,7 +12324,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12355,7 +12355,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12387,7 +12387,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12419,7 +12419,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12450,7 +12450,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12481,7 +12481,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12512,7 +12512,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12543,7 +12543,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12574,7 +12574,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12605,7 +12605,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12636,7 +12636,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12667,7 +12667,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12698,7 +12698,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12729,7 +12729,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12760,7 +12760,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12791,7 +12791,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12822,7 +12822,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12853,7 +12853,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12884,7 +12884,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12915,7 +12915,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12946,7 +12946,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -12977,7 +12977,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13008,7 +13008,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13039,7 +13039,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13070,7 +13070,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13101,7 +13101,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13132,7 +13132,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13163,7 +13163,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13194,7 +13194,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13225,7 +13225,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13256,7 +13256,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13287,7 +13287,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13318,7 +13318,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13349,7 +13349,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13380,7 +13380,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13411,7 +13411,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13442,7 +13442,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13474,7 +13474,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13506,7 +13506,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13538,7 +13538,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13570,7 +13570,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13602,7 +13602,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13634,7 +13634,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13666,7 +13666,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13698,7 +13698,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13730,7 +13730,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13762,7 +13762,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13794,7 +13794,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13826,7 +13826,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13858,7 +13858,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13890,7 +13890,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -13922,7 +13922,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::item set of(Document::item).replace(find = of("blue paint"), replacement = of("red paint"))
+	 *         Document::item set Document::item.replace(find = "blue paint", replacement = "red paint")
 	 *     }.toList()
 	 * ```
 	 *
@@ -14353,7 +14353,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14381,7 +14381,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14411,7 +14411,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14441,7 +14441,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14471,7 +14471,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14501,7 +14501,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14531,7 +14531,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14561,7 +14561,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14591,7 +14591,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14621,7 +14621,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14651,7 +14651,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14681,7 +14681,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14711,7 +14711,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14742,7 +14742,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14773,7 +14773,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14804,7 +14804,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14835,7 +14835,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14865,7 +14865,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14895,7 +14895,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14925,7 +14925,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14956,7 +14956,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -14986,7 +14986,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15016,7 +15016,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15046,7 +15046,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15076,7 +15076,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15106,7 +15106,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15136,7 +15136,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15166,7 +15166,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15196,7 +15196,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15227,7 +15227,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15258,7 +15258,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```
@@ -15289,7 +15289,7 @@ interface StringValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Document::fullName set (of(Document::firstName) concat of(" ") concat of(Document::lastName))
+	 *         Document::fullName set (Document::firstName concat " " concat Document::lastName)
 	 *     }
 	 *     .toList()
 	 * ```

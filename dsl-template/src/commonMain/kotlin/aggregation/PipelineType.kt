@@ -31,7 +31,7 @@ import opensavvy.ktmongo.dsl.aggregation.stages.*
  * invoices.aggregate()
  *     .match { Invoice::isDraft eq false }
  *     .set {
- *         Invoice::anomaly set (of(Invoice::modificationDate) lt of(Invoice::creationDate))
+ *         Invoice::anomaly set (Invoice::modificationDate lt Invoice::creationDate)
  *     }
  *     .sort { ascending(Invoice::creationDate) }
  *     .toList()
@@ -69,7 +69,7 @@ interface AggregationPipeline<Document : Any> : Pipeline<Document>,
  * ```kotlin
  * users.updateManyWithPipeline {
  *     set {
- *         User::score set (of(User::score) + (of(User::scoreMultiplier) * of(User::dailyScore)))
+ *         User::score set (User::score + (User::scoreMultiplier * User::dailyScore))
  *         User::dailyScore set 0
  *     }
  * }

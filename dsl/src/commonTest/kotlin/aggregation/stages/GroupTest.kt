@@ -51,7 +51,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group without _id") {
 		TestPipeline<Score>()
 			.group {
-				Results::total sum of(Score::score)
+				Results::total sum Score::score
 			}
 			.also {
 				@Suppress("unused")
@@ -74,7 +74,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $avg") {
 		TestPipeline<Score>()
 			.group {
-				Results::total average of(Score::score)
+				Results::total average Score::score
 			}
 			.also {
 				@Suppress("unused")
@@ -97,7 +97,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $median") {
 		TestPipeline<Score>()
 			.group {
-				Results::total median of(Score::score)
+				Results::total median Score::score
 			}
 			.also {
 				@Suppress("unused")
@@ -123,7 +123,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $percentile") {
 		TestPipeline<Score>()
 			.group {
-				Results::totals.percentiles(of(Score::score), 0.5, 0.99)
+				Results::totals.percentiles(Score::score, 0.5, 0.99)
 			}
 			.also {
 				@Suppress("unused")
@@ -203,7 +203,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $first") {
 		TestPipeline<Score>()
 			.group<Results> {
-				Results::topic first of(Score::topic)
+				Results::topic first Score::topic
 			}
 			.shouldBeBson($$"""
 				[
@@ -222,7 +222,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $last") {
 		TestPipeline<Score>()
 			.group<Results> {
-				Results::topic last of(Score::topic)
+				Results::topic last Score::topic
 			}
 			.shouldBeBson($$"""
 				[
@@ -241,7 +241,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $max") {
 		TestPipeline<Score>()
 			.group<Results> {
-				Results::max max of(Score::score)
+				Results::max max Score::score
 			}
 			.shouldBeBson($$"""
 				[
@@ -260,7 +260,7 @@ val GroupTest by multiContextSuite {
 	test($$"Simple $group with $min") {
 		TestPipeline<Score>()
 			.group<Results> {
-				Results::min min of(Score::score)
+				Results::min min Score::score
 			}
 			.shouldBeBson($$"""
 				[
@@ -280,7 +280,7 @@ val GroupTest by multiContextSuite {
 		TestPipeline<Score>()
 			.group {
 				Results::_id set Score::topic
-				Results::total sum of(Score::score)
+				Results::total sum Score::score
 			}
 			.also {
 				@Suppress("unused")

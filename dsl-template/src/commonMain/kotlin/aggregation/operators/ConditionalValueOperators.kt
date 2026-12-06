@@ -47,9 +47,9 @@ interface ConditionalValueOperators : ValueOperators {
 	 * users.updateManyWithPipeline {
 	 *     set {
 	 *         User::score set cond(
-	 *             condition = of(User::multiplier) gt of(2),
-	 *             ifTrue = of(User::score) * of(User::multiplier),
-	 *             ifFalse = of(User::score)
+	 *             condition = User::multiplier gt 2,
+	 *             ifTrue = User::score * User::multiplier,
+	 *             ifFalse = User::score
 	 *         )
 	 *     }
 	 * }
