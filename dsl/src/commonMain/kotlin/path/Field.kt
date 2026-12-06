@@ -77,6 +77,17 @@ import kotlin.reflect.KProperty1
  * }
  * ```
  *
+ * If you want to create fields outside the KtMongo DSL, you can use the method [field]:
+ * ```kotlin
+ * val userName = field(collection.context) {
+ *     User::profile / Profile::name
+ * }
+ *
+ * collection.find {
+ *     userName eq "Thibault Lognaise"
+ * }
+ * ```
+ *
  * To bypass type-safety, and refer to arbitrary fields without declaring them first, see [unsafe].
  *
  * @param Root The type of the document in which this field is in.
@@ -648,9 +659,44 @@ interface FieldDsl {
  *     User::profile / Profile::name
  * }
  * ```
+ *
+ * You can also use the shorter function [field]:
+ * ```kotlin
+ * field(users.context) {
+ *     User::profile / Profile::name
+ * }
+ * ```
+ *
+ * @see FieldDsl The operators to declare fields.
  */
 fun FieldDsl(nameStrategy: PropertyNameStrategy): FieldDsl =
 	FieldDslImpl(nameStrategy)
+
+/**
+ * Facilitates using the [FieldDsl] and creating instances of [Field] outside a KtMongo command.
+ *
+ * In most situations, users shouldn't need to call this method, as an instance is often provided
+ * by operations:
+ *
+ * ```kotlin
+ * users.find {
+ *     // the 'this' receiver already implements the [FieldDsl] interface.
+ * }
+ * ```
+ *
+ * This function is useful to declare fields once and reuse them in multiple commands:
+ * ```kotlin
+ * val profileNameField = field(users.context) { User::profile / Profile::name }
+ *
+ * users.find {
+ *     profileNameField eq "Bob"
+ * }
+ * ```
+ *
+ * @see FieldDsl The operators to declare fields.
+ */
+fun <Root, Type> field(nameStrategy: PropertyNameStrategy, block: FieldDsl.() -> Field<Root, Type>): Field<Root, Type> =
+	FieldDsl(nameStrategy).run(block)
 
 @OptIn(LowLevelApi::class)
 internal class FieldDslImpl(
