@@ -159,7 +159,7 @@ val ConditionalValueOperatorsTest by multiContextSuite {
 			TestPipeline<User>()
 				.set {
 					User::bonus set switch(
-						default = of(0)
+						default = 0
 					)
 				} shouldBeBson $$"""
 					[

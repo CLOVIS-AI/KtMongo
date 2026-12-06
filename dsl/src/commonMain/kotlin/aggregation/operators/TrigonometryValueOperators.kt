@@ -56,7 +56,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -88,7 +88,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -122,7 +122,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -156,7 +156,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -190,7 +190,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -224,7 +224,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -258,7 +258,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -292,7 +292,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set acos(of(Triangle::sideB) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set acos(of(Triangle::sideB) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -325,7 +325,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -355,7 +355,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -387,7 +387,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -419,7 +419,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -451,7 +451,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -483,7 +483,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -515,7 +515,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -547,7 +547,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set acosh(of(Trigonometry::x))
+	 *         Trigonometry::y set acosh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -580,7 +580,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -610,7 +610,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -642,7 +642,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -674,7 +674,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -706,7 +706,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -738,7 +738,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -770,7 +770,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -802,7 +802,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (of(cos(Triangle::angleA) * of(Triangle::hypotenuse)))
+	 *         Triangle::sideB set (cos(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -833,7 +833,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -861,7 +861,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -891,7 +891,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -921,7 +921,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -951,7 +951,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -981,7 +981,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -1011,7 +1011,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -1041,7 +1041,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::cosh set cosh(of(Trigonometry::angle))
+	 *         Trigonometry::cosh set cosh(Trigonometry::angle)
 	 *     }
 	 * ```
 	 *
@@ -1076,7 +1076,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1108,7 +1108,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1142,7 +1142,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1176,7 +1176,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1210,7 +1210,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1244,7 +1244,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1278,7 +1278,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1312,7 +1312,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set asin(of(Triangle::sideA) / of(Triangle::hypotenuse))
+	 *         Triangle::angleA set asin(of(Triangle::sideA) div of(Triangle::hypotenuse))
 	 *     }
 	 * ```
 	 *
@@ -1343,7 +1343,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1371,7 +1371,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1401,7 +1401,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1431,7 +1431,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1461,7 +1461,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1491,7 +1491,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1521,7 +1521,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1551,7 +1551,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set asinh(of(Trigonometry::x))
+	 *         Trigonometry::y set asinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1584,7 +1584,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1614,7 +1614,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1646,7 +1646,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1678,7 +1678,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1710,7 +1710,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1742,7 +1742,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1774,7 +1774,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1806,7 +1806,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (sin(of(Trigonometry::angleA)) * of(Trigonometry::hypotenuse))
+	 *         Triangle::sideB set (sin(Triangle::angleA) * Triangle::hypotenuse)
 	 *     }
 	 * ```
 	 *
@@ -1837,7 +1837,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1865,7 +1865,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1895,7 +1895,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1925,7 +1925,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1955,7 +1955,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -1985,7 +1985,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2015,7 +2015,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2045,7 +2045,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set sinh(of(Trigonometry::x))
+	 *         Trigonometry::y set sinh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2078,7 +2078,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2108,7 +2108,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2140,7 +2140,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2172,7 +2172,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2204,7 +2204,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2236,7 +2236,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2268,7 +2268,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2300,7 +2300,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::angleA set atan(of(Triangle::sideB) / of(Triangle::sideA))
+	 *         Triangle::angleA set atan(of(Triangle::sideB) div of(Triangle::sideA))
 	 *     }
 	 * ```
 	 *
@@ -2880,7 +2880,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2910,7 +2910,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2942,7 +2942,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -2974,7 +2974,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3006,7 +3006,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3038,7 +3038,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3070,7 +3070,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3102,7 +3102,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set atanh(of(Trigonometry::x))
+	 *         Trigonometry::y set atanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3135,7 +3135,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3165,7 +3165,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3197,7 +3197,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3229,7 +3229,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3261,7 +3261,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3293,7 +3293,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3325,7 +3325,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3357,7 +3357,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Triangle::sideB set (tan(of(Trigonometry::angleA) * of(Trigonometry::sideA)))
+	 *         Triangle::sideB set (tan(Triangle::angleA) * Triangle::sideA)
 	 *     }
 	 * ```
 	 *
@@ -3388,7 +3388,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3416,7 +3416,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3446,7 +3446,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3476,7 +3476,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3506,7 +3506,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3536,7 +3536,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3566,7 +3566,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3596,7 +3596,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .set {
-	 *         Trigonometry::y set tanh(of(Trigonometry::x))
+	 *         Trigonometry::y set tanh(Trigonometry::x)
 	 *     }
 	 * ```
 	 *
@@ -3627,7 +3627,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleARad set of(Trigonometry::angleADeg).toRadians()
+	 *         Trigonometry::angleARad set Trigonometry::angleADeg.toRadians()
 	 *     }
 	 * }
 	 * ```
@@ -3655,7 +3655,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleARad set of(Trigonometry::angleADeg).toRadians()
+	 *         Trigonometry::angleARad set Trigonometry::angleADeg.toRadians()
 	 *     }
 	 * }
 	 * ```
@@ -3685,7 +3685,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleARad set of(Trigonometry::angleADeg).toRadians()
+	 *         Trigonometry::angleARad set Trigonometry::angleADeg.toRadians()
 	 *     }
 	 * }
 	 * ```
@@ -3715,7 +3715,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleARad set of(Trigonometry::angleADeg).toRadians()
+	 *         Trigonometry::angleARad set Trigonometry::angleADeg.toRadians()
 	 *     }
 	 * }
 	 * ```
@@ -3746,7 +3746,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleADeg set of(Trigonometry::angleARad).toDegrees()
+	 *         Trigonometry::angleADeg set Trigonometry::angleARad.toDegrees()
 	 *     }
 	 * }
 	 * ```
@@ -3774,7 +3774,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleADeg set of(Trigonometry::angleARad).toDegrees()
+	 *         Trigonometry::angleADeg set Trigonometry::angleARad.toDegrees()
 	 *     }
 	 * }
 	 * ```
@@ -3804,7 +3804,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleADeg set of(Trigonometry::angleARad).toDegrees()
+	 *         Trigonometry::angleADeg set Trigonometry::angleARad.toDegrees()
 	 *     }
 	 * }
 	 * ```
@@ -3834,7 +3834,7 @@ interface TrigonometryValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Trigonometry::angleADeg set of(Trigonometry::angleARad).toDegrees()
+	 *         Trigonometry::angleADeg set Trigonometry::angleARad.toDegrees()
 	 *     }
 	 * }
 	 * ```

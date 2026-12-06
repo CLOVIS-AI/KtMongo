@@ -182,7 +182,7 @@ interface ArrayValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         Sensor::measurements set (Sensor::measurements).filter { it gte of(0) }
+	 *         Sensor::measurements set Sensor::measurements.filter { it gte 0 }
 	 *     }
 	 * }
 	 * ```
@@ -395,7 +395,7 @@ interface ArrayValueOperators : ValueOperators {
 	 *     set {
 	 *         Player::scores set Player::scores
 	 *             .map {
-	 *                 it + of(1)
+	 *                 it + 1
 	 *             }
 	 *     }
 	 * }

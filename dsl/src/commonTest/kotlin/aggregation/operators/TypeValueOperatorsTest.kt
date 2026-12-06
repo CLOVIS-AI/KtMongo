@@ -40,7 +40,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 	test($$"$type") {
 		TestPipeline<Target>()
 			.project {
-				Field.unsafe<Boolean>("isInt32") set (of(Target::foo).type eq of(BsonType.Int32))
+				Field.unsafe<Boolean>("isInt32") set (Target::foo.type eq of(BsonType.Int32))
 			} shouldBeBson $$"""
 				[
 					{
@@ -64,7 +64,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 	test($$"$isArray") {
 		TestPipeline<Target>()
 			.project {
-				Field.unsafe<Boolean>("r") set of(Target::foo).isArray
+				Field.unsafe<Boolean>("r") set Target::foo.isArray
 			} shouldBeBson $$"""
 				[
 					{
@@ -83,7 +83,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 	test($$"$isNumber") {
 		TestPipeline<Target>()
 			.project {
-				Field.unsafe<Boolean>("r") set of(Target::foo).isNumber
+				Field.unsafe<Boolean>("r") set Target::foo.isNumber
 			} shouldBeBson $$"""
 				[
 					{
@@ -101,7 +101,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toBool") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Boolean>("r") set of(Target::foo).toBoolean()
+					Field.unsafe<Boolean>("r") set Target::foo.toBoolean()
 				} shouldBeBson $$"""
 				[
 					{
@@ -118,7 +118,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toDate") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Instant>("r") set of(Target::foo).toInstant()
+					Field.unsafe<Instant>("r") set Target::foo.toInstant()
 				} shouldBeBson $$"""
 				[
 					{
@@ -135,7 +135,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toDouble") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Double>("r") set of(Target::foo).toDouble()
+					Field.unsafe<Double>("r") set Target::foo.toDouble()
 				} shouldBeBson $$"""
 				[
 					{
@@ -152,7 +152,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toInt") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Int>("r") set of(Target::foo).toInt()
+					Field.unsafe<Int>("r") set Target::foo.toInt()
 				} shouldBeBson $$"""
 				[
 					{
@@ -169,7 +169,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toLong") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Long>("r") set of(Target::foo).toLong()
+					Field.unsafe<Long>("r") set Target::foo.toLong()
 				} shouldBeBson $$"""
 				[
 					{
@@ -186,7 +186,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toObjectId") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<ObjectId>("r") set of(Target::foo).toObjectId()
+					Field.unsafe<ObjectId>("r") set Target::foo.toObjectId()
 				} shouldBeBson $$"""
 				[
 					{
@@ -203,7 +203,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toString") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<String>("r") set of(Target::foo).toText()
+					Field.unsafe<String>("r") set Target::foo.toText()
 				} shouldBeBson $$"""
 				[
 					{
@@ -220,7 +220,7 @@ val TypeValueOperatorsTest by multiContextSuite {
 		test($$"$toUUID") {
 			TestPipeline<Target>()
 				.project {
-					Field.unsafe<Uuid>("r") set of(Target::foo).toUuid()
+					Field.unsafe<Uuid>("r") set Target::foo.toUuid()
 				} shouldBeBson $$"""
 				[
 					{

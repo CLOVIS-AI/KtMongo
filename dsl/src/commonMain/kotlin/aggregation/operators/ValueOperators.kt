@@ -47,7 +47,9 @@ interface ValueOperators : FieldDsl {
 	override val context: BsonContext
 
 	/**
-	 * Refers to a [field] within an [aggregation value][AggregationOperators].
+	 * Explicitly refers to a [field] as an [aggregation value][AggregationOperators].
+	 *
+	 * In most situations, the compiler can infer the aggregation value without needing an explicit `of` call.
 	 *
 	 * ### Example
 	 *
@@ -60,6 +62,14 @@ interface ValueOperators : FieldDsl {
 	 * val publishedBeforeAcceptance = products.find {
 	 *     expr {
 	 *         of(Product::publishingDate) lt of(Product::acceptanceDate)
+	 *     }
+	 * }
+	 * ```
+	 * This example can also be written with implicit `of` calls:
+	 * ```kotlin
+	 * val publishedBeforeAcceptance = products.find {
+	 *     expr {
+	 *         Product:publishingDate lt Product:acceptanceDate
 	 *     }
 	 * }
 	 * ```
@@ -111,12 +121,13 @@ interface ValueOperators : FieldDsl {
 			}
 		}
 
-
 		return ofPath(field.path)
 	}
 
 	/**
-	 * Refers to a [field] within an [aggregation value][AggregationOperators].
+	 * Explicitly refers to a [field] as an [aggregation value][AggregationOperators].
+	 *
+	 * In most situations, the compiler can infer the aggregation value without needing an explicit `of` call.
 	 *
 	 * ### Example
 	 *
@@ -132,12 +143,22 @@ interface ValueOperators : FieldDsl {
 	 *     }
 	 * }
 	 * ```
+	 * This example can also be written with implicit `of` calls:
+	 * ```kotlin
+	 * val publishedBeforeAcceptance = products.find {
+	 *     expr {
+	 *         Product:publishingDate lt Product:acceptanceDate
+	 *     }
+	 * }
+	 * ```
 	 */
 	fun <Context : Any, Result> of(field: KProperty1<Context, Result>): Value<Context, Result> =
 		of(field.field)
 
 	/**
-	 * Refers to a Kotlin [value] within an [aggregation value][AggregationOperators].
+	 * Explicitly refers to a Kotlin [value] as an [aggregation value][AggregationOperators].
+	 *
+	 * In most situations, the compiler can infer the aggregation value without needing an explicit `of` call.
 	 *
 	 * ### Example
 	 *
@@ -149,6 +170,14 @@ interface ValueOperators : FieldDsl {
 	 * val publishedBeforeAcceptance = products.find {
 	 *     expr {
 	 *         of(Product::age) lt of(15)
+	 *     }
+	 * }
+	 * ```
+	 * This example can also be written with implicit `of` calls:
+	 * ```kotlin
+	 * val publishedBeforeAcceptance = products.find {
+	 *     expr {
+	 *         Product:age lt 15
 	 *     }
 	 * }
 	 * ```
@@ -158,7 +187,9 @@ interface ValueOperators : FieldDsl {
 		LiteralValue(value, context, type)
 
 	/**
-	 * Refers to a Kotlin [value] within an [aggregation value][AggregationOperators].
+	 * Explicitly refers to a Kotlin [value] as an [aggregation value][AggregationOperators].
+	 *
+	 * In most situations, the compiler can infer the aggregation value without needing an explicit `of` call.
 	 *
 	 * ### Example
 	 *
@@ -173,8 +204,15 @@ interface ValueOperators : FieldDsl {
 	 *     }
 	 * }
 	 * ```
+	 * This example can also be written with implicit `of` calls:
+	 * ```kotlin
+	 * val publishedBeforeAcceptance = products.find {
+	 *     expr {
+	 *         Product:age lt 15
+	 *     }
+	 * }
+	 * ```
 	 */
-	@OptIn(LowLevelApi::class)
 	@Suppress("WRONG_MODIFIER_CONTAINING_DECLARATION")
 	final inline fun <reified Result> of(value: Result): Value<Any, Result> =
 		of(value, typeOf<Result>())

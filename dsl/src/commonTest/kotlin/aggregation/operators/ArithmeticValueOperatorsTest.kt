@@ -268,7 +268,7 @@ val ArithmeticValueOperatorsTest by multiContextSuite {
 		test("Binary usage with doubles") {
 			TestPipeline<Target>()
 				.set {
-					Target::average set (of(Target::average) div of(2.5))
+					Target::average set (of(Target::average) div 2.5)
 				}
 				.shouldBeBson($$"""
 					[
@@ -389,7 +389,7 @@ val ArithmeticValueOperatorsTest by multiContextSuite {
 		test("Complex expression with addition and subtraction") {
 			TestPipeline<Target>()
 				.set {
-					Target::score set Target::score + of(10) - 3
+					Target::score set Target::score + 10 - 3
 				}
 				.shouldBeBson($$"""
 					[
@@ -421,7 +421,7 @@ val ArithmeticValueOperatorsTest by multiContextSuite {
 		test("Binary usage") {
 			TestPipeline<Target>()
 				.set {
-					Target::name set (of(Target::name) concat of(" II"))
+					Target::name set (Target::name concat " II")
 				}
 				.shouldBeBson($$"""
 					[
@@ -444,7 +444,7 @@ val ArithmeticValueOperatorsTest by multiContextSuite {
 		test("N-ary usage") {
 			TestPipeline<Target>()
 				.set {
-					Target::name set (of("[") concat of(Target::name) concat of("]"))
+					Target::name set ("[" concat Target::name concat "]")
 				}
 				.shouldBeBson($$"""
 					[

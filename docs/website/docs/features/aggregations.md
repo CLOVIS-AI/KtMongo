@@ -21,11 +21,12 @@ Within each stage, you may combine values together.
 
 ## Aggregation operators
 
-Overall, most regular operators can also be used in aggregations, but with a very different syntax. KtMongo limits most of these syntactic differences, so your Kotlin code is almost the same for both. There are, however, two main differences between regular queries and aggregations, that you need to be careful about.
+Overall, most KtMongo operators can be used the same way in queries and aggregations, unlike in BSON where the syntax can vary massively.
+Because Kotlin is a strongly-typed language, the compiler knows which variant of the operator is used, and the developer doesn't need to know the difference.
 
-**Aggregation operators operate like Kotlin expressions**
+However, there are some differences between query and aggregation operators that you need to be careful about.
 
-In a regular query written with KtMongo, all operators called are automatically bound into the request:
+In a regular query, all operators called are automatically bound into the request:
 
 ```kotlin
 users.find {
@@ -34,30 +35,37 @@ users.find {
 }
 ```
 
-In this example, both operators are applied to the request.
+This example generates:
 
-However, aggregation operators behave like regular Kotlin code: only the last value in the lambda is actually taken into account.
-
-```kotlin
-users.find {
-	expr {
-		of(User::name) eq of("Bob")  // ⚠ Unused ⚠
-		of(User::age) gte of(18)
+```json
+{
+	"name": {
+		"$eq": "Bob"
+	},
+	"age": {
+		"$gte": 18
 	}
 }
 ```
 
-In this example, the `$eq` isn't generated, due to the way aggregation operators work.
+However, aggregation operators behave like regular Kotlin code: only the last value in the lambda is returned.
 
-The Kotlin team is adding new inspections to the compiler that will be able to warn you in such situations, but they are not yet available.
+```kotlin
+users.find {
+	expr {
+		User::name eq "Bob"  // ⚠ Unused ⚠
+		User::age gte 18
+	}
+}
+```
 
-In the meantime, as with any KtMongo object, you can add a `println(this)` just before the closing bracket of `find {}` to know exactly what request will be generated.
+In this example, the `$eq` isn't part of the request, and the compiler warns that it is unused.
 
-**Use regular values requires `of`**
+As with any KtMongo object, you can add a `println(this)` just before the closing bracket of `find {}` to know exactly what request will be generated.
 
-As you can see in the example above, we sometimes need to use the conversion function `of` to pass arguments to aggregation operators. This is sadly not something we can do anything about. As a rule of thumb, any argument of an operator that doesn't implement the KtMongo `Value` interface requires an `of` conversion.
-
-While there are multiple ways the Kotlin language could be modified to remove this requirement, we believe the most promising is [KT-68318](https://youtrack.jetbrains.com/issue/KT-68318/Declaration-site-defined-conversions). Please vote and give your opinion.
+Because aggregation operators can accept more inputs than query operators, there may sometime be overload resolution ambiguities.
+This is particularly frequent when using operators that accept vararg parameters.
+In this situation, you can lift the ambiguity by using the [`of`](../api/dsl/opensavvy.ktmongo.dsl.aggregation.operators/-value-operators/index.md#of) operator.
 
 <br/>
 

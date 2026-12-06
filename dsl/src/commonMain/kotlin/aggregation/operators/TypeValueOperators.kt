@@ -53,7 +53,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("nameIsString") set (of(User::name).type eq of(BsonType.String))
+	 *         Field.unsafe<Boolean>("nameIsString") set (User::name.type eq of(BsonType.String))
 	 *     }
 	 * ```
 	 *
@@ -80,7 +80,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("nameIsString") set (of(User::name).type eq of(BsonType.String))
+	 *         Field.unsafe<Boolean>("nameIsString") set (User::name.type eq of(BsonType.String))
 	 *     }
 	 * ```
 	 *
@@ -107,7 +107,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("nameIsString") set (of(User::name).type eq of(BsonType.String))
+	 *         Field.unsafe<Boolean>("nameIsString") set (User::name.type eq of(BsonType.String))
 	 *     }
 	 * ```
 	 *
@@ -134,7 +134,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("nameIsString") set (of(User::name).type eq of(BsonType.String))
+	 *         Field.unsafe<Boolean>("nameIsString") set (User::name.type eq of(BsonType.String))
 	 *     }
 	 * ```
 	 *
@@ -178,7 +178,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsArray") set of(User::data).isArray
+	 *         Field.unsafe<Boolean>("dataIsArray") set User::data.isArray
 	 *     }
 	 * ```
 	 *
@@ -204,7 +204,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsArray") set of(User::data).isArray
+	 *         Field.unsafe<Boolean>("dataIsArray") set User::data.isArray
 	 *     }
 	 * ```
 	 *
@@ -230,7 +230,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsArray") set of(User::data).isArray
+	 *         Field.unsafe<Boolean>("dataIsArray") set User::data.isArray
 	 *     }
 	 * ```
 	 *
@@ -256,7 +256,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsArray") set of(User::data).isArray
+	 *         Field.unsafe<Boolean>("dataIsArray") set User::data.isArray
 	 *     }
 	 * ```
 	 *
@@ -306,7 +306,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsNumber") set of(User::data).isNumber
+	 *         Field.unsafe<Boolean>("dataIsNumber") set User::data.isNumber
 	 *     }
 	 * ```
 	 *
@@ -338,7 +338,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsNumber") set of(User::data).isNumber
+	 *         Field.unsafe<Boolean>("dataIsNumber") set User::data.isNumber
 	 *     }
 	 * ```
 	 *
@@ -370,7 +370,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsNumber") set of(User::data).isNumber
+	 *         Field.unsafe<Boolean>("dataIsNumber") set User::data.isNumber
 	 *     }
 	 * ```
 	 *
@@ -402,7 +402,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * collection.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("dataIsNumber") set of(User::data).isNumber
+	 *         Field.unsafe<Boolean>("dataIsNumber") set User::data.isNumber
 	 *     }
 	 * ```
 	 *
@@ -457,7 +457,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("asBoolean") set of(User::foo).toBoolean()
+	 *         Field.unsafe<Boolean>("asBoolean") set User::foo.toBoolean()
 	 *     }
 	 * ```
 	 *
@@ -494,7 +494,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("asBoolean") set of(User::foo).toBoolean()
+	 *         Field.unsafe<Boolean>("asBoolean") set User::foo.toBoolean()
 	 *     }
 	 * ```
 	 *
@@ -533,7 +533,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("asBoolean") set of(User::foo).toBoolean()
+	 *         Field.unsafe<Boolean>("asBoolean") set User::foo.toBoolean()
 	 *     }
 	 * ```
 	 *
@@ -572,7 +572,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .project {
-	 *         Field.unsafe<Boolean>("asBoolean") set of(User::foo).toBoolean()
+	 *         Field.unsafe<Boolean>("asBoolean") set User::foo.toBoolean()
 	 *     }
 	 * ```
 	 *
@@ -629,7 +629,7 @@ interface TypeValueOperators : ValueOperators {
 	 *     }
 	 * ) {
 	 *    set {
-	 *        User::name set of(User::name).toInstant()
+	 *        User::name set User::name.toInstant()
 	 *    }
 	 * }
 	 * ```
@@ -684,7 +684,7 @@ interface TypeValueOperators : ValueOperators {
 	 *     }
 	 * ) {
 	 *    set {
-	 *        User::name set of(User::name).toInstant()
+	 *        User::name set User::name.toInstant()
 	 *    }
 	 * }
 	 * ```
@@ -741,7 +741,7 @@ interface TypeValueOperators : ValueOperators {
 	 *     }
 	 * ) {
 	 *    set {
-	 *        User::name set of(User::name).toInstant()
+	 *        User::name set User::name.toInstant()
 	 *    }
 	 * }
 	 * ```
@@ -798,7 +798,7 @@ interface TypeValueOperators : ValueOperators {
 	 *     }
 	 * ) {
 	 *    set {
-	 *        User::name set of(User::name).toInstant()
+	 *        User::name set User::name.toInstant()
 	 *    }
 	 * }
 	 * ```
@@ -851,7 +851,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         User::millis set of(Metric::instant).toDouble()
+	 *         User::millis set Metric::instant.toDouble()
 	 *     }
 	 * ```
 	 *
@@ -900,7 +900,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         User::millis set of(Metric::instant).toDouble()
+	 *         User::millis set Metric::instant.toDouble()
 	 *     }
 	 * ```
 	 *
@@ -951,7 +951,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         User::millis set of(Metric::instant).toDouble()
+	 *         User::millis set Metric::instant.toDouble()
 	 *     }
 	 * ```
 	 *
@@ -1002,7 +1002,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         User::millis set of(Metric::instant).toDouble()
+	 *         User::millis set Metric::instant.toDouble()
 	 *     }
 	 * ```
 	 *
@@ -1055,7 +1055,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Int>("quantity") set of(Product::quantity).toInt()
+	 *         Field.unsafe<Int>("quantity") set Product::quantity.toInt()
 	 *     }
 	 * ```
 	 *
@@ -1105,7 +1105,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Int>("quantity") set of(Product::quantity).toInt()
+	 *         Field.unsafe<Int>("quantity") set Product::quantity.toInt()
 	 *     }
 	 * ```
 	 *
@@ -1157,7 +1157,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Int>("quantity") set of(Product::quantity).toInt()
+	 *         Field.unsafe<Int>("quantity") set Product::quantity.toInt()
 	 *     }
 	 * ```
 	 *
@@ -1209,7 +1209,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Int>("quantity") set of(Product::quantity).toInt()
+	 *         Field.unsafe<Int>("quantity") set Product::quantity.toInt()
 	 *     }
 	 * ```
 	 *
@@ -1261,7 +1261,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Long>("quantity") set of(Product::quantity).toLong()
+	 *         Field.unsafe<Long>("quantity") set Product::quantity.toLong()
 	 *     }
 	 * ```
 	 *
@@ -1310,7 +1310,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Long>("quantity") set of(Product::quantity).toLong()
+	 *         Field.unsafe<Long>("quantity") set Product::quantity.toLong()
 	 *     }
 	 * ```
 	 *
@@ -1361,7 +1361,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Long>("quantity") set of(Product::quantity).toLong()
+	 *         Field.unsafe<Long>("quantity") set Product::quantity.toLong()
 	 *     }
 	 * ```
 	 *
@@ -1412,7 +1412,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * users.aggregate()
 	 *     .set {
-	 *         Field.unsafe<Long>("quantity") set of(Product::quantity).toLong()
+	 *         Field.unsafe<Long>("quantity") set Product::quantity.toLong()
 	 *     }
 	 * ```
 	 *
@@ -1452,7 +1452,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::_id).toObjectId()
+	 *     _id set Product::_id.toObjectId()
 	 * }
 	 * ```
 	 *
@@ -1489,7 +1489,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::_id).toObjectId()
+	 *     _id set Product::_id.toObjectId()
 	 * }
 	 * ```
 	 *
@@ -1528,7 +1528,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::_id).toObjectId()
+	 *     _id set Product::_id.toObjectId()
 	 * }
 	 * ```
 	 *
@@ -1567,7 +1567,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::_id).toObjectId()
+	 *     _id set Product::_id.toObjectId()
 	 * }
 	 * ```
 	 *
@@ -1612,7 +1612,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::age).toText()
+	 *     _id set Product::age.toText()
 	 * }
 	 * ```
 	 *
@@ -1654,7 +1654,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::age).toText()
+	 *     _id set Product::age.toText()
 	 * }
 	 * ```
 	 *
@@ -1698,7 +1698,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::age).toText()
+	 *     _id set Product::age.toText()
 	 * }
 	 * ```
 	 *
@@ -1742,7 +1742,7 @@ interface TypeValueOperators : ValueOperators {
 	 *
 	 * // Migrate ids which were accidentally written as strings:
 	 * products.updateManyWithPipeline {
-	 *     _id set of(Product::age).toText()
+	 *     _id set Product::age.toText()
 	 * }
 	 * ```
 	 *
@@ -1773,7 +1773,7 @@ interface TypeValueOperators : ValueOperators {
 	 * // Convert old 'eventId' data which was incorrectly created as strings
 	 * users.updateManyWithPipeline {
 	 *     set {
-	 *         User::eventId set of(User::eventId).toUuid()
+	 *         User::eventId set User::eventId.toUuid()
 	 *     }
 	 * }
 	 * ```
@@ -1803,7 +1803,7 @@ interface TypeValueOperators : ValueOperators {
 	 * // Convert old 'eventId' data which was incorrectly created as strings
 	 * users.updateManyWithPipeline {
 	 *     set {
-	 *         User::eventId set of(User::eventId).toUuid()
+	 *         User::eventId set User::eventId.toUuid()
 	 *     }
 	 * }
 	 * ```
@@ -1835,7 +1835,7 @@ interface TypeValueOperators : ValueOperators {
 	 * // Convert old 'eventId' data which was incorrectly created as strings
 	 * users.updateManyWithPipeline {
 	 *     set {
-	 *         User::eventId set of(User::eventId).toUuid()
+	 *         User::eventId set User::eventId.toUuid()
 	 *     }
 	 * }
 	 * ```
@@ -1867,7 +1867,7 @@ interface TypeValueOperators : ValueOperators {
 	 * // Convert old 'eventId' data which was incorrectly created as strings
 	 * users.updateManyWithPipeline {
 	 *     set {
-	 *         User::eventId set of(User::eventId).toUuid()
+	 *         User::eventId set User::eventId.toUuid()
 	 *     }
 	 * }
 	 * ```

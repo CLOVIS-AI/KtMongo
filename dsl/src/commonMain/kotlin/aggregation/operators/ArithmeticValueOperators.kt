@@ -1308,7 +1308,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1338,7 +1338,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1369,7 +1369,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1400,7 +1400,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1431,7 +1431,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1462,7 +1462,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1493,7 +1493,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1525,7 +1525,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
@@ -1557,7 +1557,7 @@ interface ArithmeticValueOperators : ValueOperators {
 	 *
 	 * collection.updateManyWithPipeline {
 	 *     set {
-	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div of(8))
+	 *         ConferencePlanning::workdays set (of(ConferencePlanning::hours) div 8)
 	 *     }
 	 * }
 	 * ```
