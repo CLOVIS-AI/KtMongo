@@ -4,6 +4,7 @@
 *.iml
 
 shelf/
+dataSources/
 
 !.name
 !inspectionProfiles/*
