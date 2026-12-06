@@ -70,6 +70,9 @@ abstract class ApplyTemplateTask : DefaultTask() {
 
 	private fun String.applyTemplate(sourceFile: File): String {
 		val source = this
+		// The grammar does not support Kotlin intersection types such as `T & Any`. Mask them with
+		// hidden tokens so parsing can continue without changing source offsets or generated text.
+		val intersectionTypeRanges = Regex("""[ \t]*&[ \t]*Any\b""").findAll(source).map { it.range }.toList()
 		// ANTLRInputStream uses Java char indices (not Unicode code-point indices), which is required
 		// so that token startIndex/stopIndex values are consistent with String.substring() calls below.
 		// CharStreams.fromString() uses code-point indices, which diverge from char indices when the
@@ -80,6 +83,13 @@ abstract class ApplyTemplateTask : DefaultTask() {
 		val lexer = opensavvy.ktmongo.build.kotlin.KotlinLexer(stream)
 		val tokens = CommonTokenStream(lexer)
 		tokens.fill()
+		tokens.tokens.forEach { token ->
+			if (intersectionTypeRanges.any { range ->
+					token.startIndex >= range.first && token.stopIndex <= range.last
+				}) {
+				(token as? org.antlr.v4.runtime.WritableToken)?.channel = org.antlr.v4.runtime.Token.HIDDEN_CHANNEL
+			}
+		}
 		val parser = opensavvy.ktmongo.build.kotlin.KotlinParser(tokens)
 		val tree = parser.kotlinFile()
 
