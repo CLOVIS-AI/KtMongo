@@ -43,6 +43,7 @@ val GroupTest by multiContextSuite {
 		val topic: String,
 		val average: Int,
 		val max: Int,
+		val min: Int,
 		val total: Int,
 		val totals: List<Double>,
 	)
@@ -167,6 +168,107 @@ val GroupTest by multiContextSuite {
 								"$addToSet": {
 									"$toDouble": "$score"
 								}
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $push") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::totals push Score::score.toDouble()
+			}
+			.also {
+				@Suppress("unused")
+				val _: Pipeline<Results> = it // Won't compile if 'group' stops changing the type automatically to Results
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"totals": {
+								"$push": {
+									"$toDouble": "$score"
+								}
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $first") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::topic first of(Score::topic)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"topic": {
+								"$first": "$topic"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $last") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::topic last of(Score::topic)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"topic": {
+								"$last": "$topic"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $max") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::max max of(Score::score)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"max": {
+								"$max": "$score"
+							}
+						}
+					}
+				]
+			""".trimIndent())
+	}
+
+	test($$"Simple $group with $min") {
+		TestPipeline<Score>()
+			.group<Results> {
+				Results::min min of(Score::score)
+			}
+			.shouldBeBson($$"""
+				[
+					{
+						"$group": {
+							"_id": null,
+							"min": {
+								"$min": "$score"
 							}
 						}
 					}

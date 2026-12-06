@@ -26,6 +26,7 @@ import opensavvy.ktmongo.dsl.KtMongoDsl
 import opensavvy.ktmongo.dsl.LowLevelApi
 import opensavvy.ktmongo.dsl.aggregation.AccumulationOperators
 import opensavvy.ktmongo.dsl.aggregation.Value
+import opensavvy.ktmongo.dsl.aggregation.stages.HasSort
 import opensavvy.ktmongo.dsl.path.Field
 import opensavvy.ktmongo.dsl.path.Path
 import opensavvy.ktmongo.dsl.tree.AbstractBsonNode
@@ -71,6 +72,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
@@ -109,6 +112,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@kotlin.jvm.JvmName("addToSetByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -147,6 +152,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@kotlin.jvm.JvmName("addToSetPropertyReceiverByField")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -185,6 +192,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@kotlin.jvm.JvmName("addToSetByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -223,6 +232,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@kotlin.jvm.JvmName("addToSetPropertyReceiverByProperty")
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -261,6 +272,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@kotlin.internal.LowPriorityInOverloadResolution
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
@@ -299,6 +312,8 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
@@ -336,11 +351,351 @@ interface ArrayValueAccumulators<From : Any, Into : Any> : ValueAccumulators<Fro
 	 * ### External resources
 	 *
 	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/addtoset/)
+	 *
+	 * @see push Accumulates into an array, keeping duplicates.
 	 */
 	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
 	@Suppress("INVISIBLE_REFERENCE")
 	infix fun <T> kotlin.reflect.KProperty1<Into, Collection<@kotlin.internal.Exact T>>.addToSet(value: Value<From, T>) {
 		return this.field.addToSet(value)
+	}
+
+	// endregion
+	// region $push
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <T> Field<Into, Collection<@kotlin.internal.Exact T>>.push(value: Value<From, T>) {
+		accept(SimpleValueAccumulator(value, this.path, "push", context))
+	}
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@kotlin.jvm.JvmName("pushByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <T> Field<Into, Collection<@kotlin.internal.Exact T>>.push(value: opensavvy.ktmongo.dsl.path.Field<From, T>) =
+		push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@kotlin.jvm.JvmName("pushPropertyReceiverByField")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <T> kotlin.reflect.KProperty1<Into, Collection<@kotlin.internal.Exact T>>.push(value: opensavvy.ktmongo.dsl.path.Field<From, T>) =
+		this.field.push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@kotlin.jvm.JvmName("pushByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <T> Field<Into, Collection<@kotlin.internal.Exact T>>.push(value: kotlin.reflect.KProperty1<From, T>) =
+		push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@kotlin.jvm.JvmName("pushPropertyReceiverByProperty")
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	infix fun <T> kotlin.reflect.KProperty1<Into, Collection<@kotlin.internal.Exact T>>.push(value: kotlin.reflect.KProperty1<From, T>) =
+		this.field.push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified T> Field<Into, Collection<@kotlin.internal.Exact T>>.push(value: T) =
+		push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	infix final inline fun <reified T> kotlin.reflect.KProperty1<Into, Collection<@kotlin.internal.Exact T>>.push(value: T) =
+		this.field.push(of(value))
+
+	/**
+	 * Accumulates [value] into an array.
+	 *
+	 * Duplicate values are kept.
+	 *
+	 * The order of values in the resulting array respects the order of values in the input pipeline. If you depend on a
+	 * specific order, prepend with a [`sort` stage][HasSort.sort].
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val _id: String,
+	 *     val age: Int,
+	 *     val cityName: String,
+	 * )
+	 *
+	 * class AgesByCity(
+	 *     val _id: String, // City name
+	 *     val ages: List<Int>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .sort { ascending(User::age) }
+	 *     .group {
+	 *         AgesByCity::_id set User::cityName
+	 *         AgesByCity::ages push User::age
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/push/)
+	 *
+	 * @see addToSet Accumulates into an array, removing duplicates.
+	 */
+	@OptIn(DangerousMongoApi::class, LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	infix fun <T> kotlin.reflect.KProperty1<Into, Collection<@kotlin.internal.Exact T>>.push(value: Value<From, T>) {
+		return this.field.push(value)
 	}
 
 	// endregion

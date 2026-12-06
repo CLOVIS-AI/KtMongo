@@ -23,6 +23,7 @@ import opensavvy.ktmongo.dsl.BsonContext
 import opensavvy.ktmongo.dsl.KtMongoDsl
 import opensavvy.ktmongo.dsl.aggregation.accumulators.ArithmeticValueAccumulators
 import opensavvy.ktmongo.dsl.aggregation.accumulators.ArrayValueAccumulators
+import opensavvy.ktmongo.dsl.aggregation.accumulators.SelectionValueAccumulators
 import opensavvy.ktmongo.dsl.aggregation.accumulators.ValueAccumulators
 import opensavvy.ktmongo.dsl.tree.AbstractCompoundBsonNode
 
@@ -41,6 +42,13 @@ import opensavvy.ktmongo.dsl.tree.AbstractCompoundBsonNode
  *
  * Array operators:
  * - [`$addToSet`][ArrayValueAccumulators.addToSet]
+ * - [`$push`][ArrayValueAccumulators.push]
+ *
+ * Selection operators:
+ * - [`$first`][SelectionValueAccumulators.first]
+ * - [`$last`][SelectionValueAccumulators.last]
+ * - [`$max`][SelectionValueAccumulators.max]
+ * - [`$min`][SelectionValueAccumulators.min]
  *
  * @see Value Representation of an aggregation value.
  * @see AggregationOperators Learn more about regular aggregation operators.
@@ -49,7 +57,8 @@ import opensavvy.ktmongo.dsl.tree.AbstractCompoundBsonNode
 interface AccumulationOperators<From : Any, Into : Any> : ValueAccumulators<From, Into>,
 	AggregationOperators,
 	ArithmeticValueAccumulators<From, Into>,
-	ArrayValueAccumulators<From, Into>
+	ArrayValueAccumulators<From, Into>,
+	SelectionValueAccumulators<From, Into>
 
 internal class AccumulationOperatorsImpl<From : Any, Into : Any>(
 	context: BsonContext,

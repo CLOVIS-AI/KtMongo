@@ -41,6 +41,10 @@ data class AggregationCountResult(val count: Int)
 data class AggregationGroupResult(
 	val _id: ObjectId? = null,
 	val total: Int = 0,
+	val ages: List<Int> = emptyList(),
+	val name: String? = null,
+	val oldest: Int? = null,
+	val youngest: Int? = null,
 )
 
 fun SuiteDsl.verifyAggregationOperations(
@@ -202,6 +206,84 @@ fun SuiteDsl.verifyAggregationOperations(
 			}
 			.first()
 		check(result.total == 60)
+	}
+
+	test("Aggregate with group push") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 10),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::ages push AggregationOperationsUser::age
+			}
+			.first()
+		check(result.ages == listOf(10, 10, 30))
+	}
+
+	test("Aggregate with group first") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::name first AggregationOperationsUser::name
+			}
+			.first()
+		check(result.name == "Bob")
+	}
+
+	test("Aggregate with group last") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.sort { ascending(AggregationOperationsUser::age) }
+			.group {
+				AggregationGroupResult::name last AggregationOperationsUser::name
+			}
+			.first()
+		check(result.name == "Alice")
+	}
+
+	test("Aggregate with group max") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.group {
+				AggregationGroupResult::oldest max AggregationOperationsUser::age
+			}
+			.first()
+		check(result.oldest == 30)
+	}
+
+	test("Aggregate with group min") {
+		collection().insertMany(
+			AggregationOperationsUser(_id = collection().newId(), name = "Alice", age = 30),
+			AggregationOperationsUser(_id = collection().newId(), name = "Bob", age = 10),
+			AggregationOperationsUser(_id = collection().newId(), name = "Charlie", age = 20),
+		)
+
+		val result = collection().aggregate()
+			.group {
+				AggregationGroupResult::youngest min AggregationOperationsUser::age
+			}
+			.first()
+		check(result.youngest == 10)
 	}
 
 	test("toString representation of a complex aggregation") {
