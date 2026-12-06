@@ -35,6 +35,19 @@ data class AggregationOperationsUser(
 )
 
 @Serializable
+data class AggregationArrayOperatorsUser(
+	val _id: ObjectId,
+	val booleans: List<Boolean>,
+	val values: List<Int>,
+)
+
+@Serializable
+data class AggregationArrayOperatorsResult(
+	val _id: ObjectId,
+	val result: Boolean,
+)
+
+@Serializable
 data class AggregationCountResult(val count: Int)
 
 @Serializable
@@ -51,6 +64,7 @@ fun SuiteDsl.verifyAggregationOperations(
 	client: Prepared<MongoClient>,
 ) = suite("Aggregation operations") {
 	val collection by client.collection<AggregationOperationsUser>("operation-aggregation-users")
+	val arrayOperatorsCollection by client.collection<AggregationArrayOperatorsUser>("operation-aggregation-array-operators")
 
 	test("Aggregate all") {
 		collection().insertMany(
@@ -70,6 +84,84 @@ fun SuiteDsl.verifyAggregationOperations(
 
 		val results = collection().aggregate().toList()
 		check(results.size == 2)
+	}
+
+	suite("Logic aggregation") {
+		test("Reduce a list into a single boolean with all()") {
+			val allValuesTrueId = arrayOperatorsCollection().newId()
+			val someValuesFalseId = arrayOperatorsCollection().newId()
+
+			arrayOperatorsCollection().insertMany(
+				AggregationArrayOperatorsUser(
+					_id = allValuesTrueId,
+					booleans = listOf(true, true),
+					values = emptyList(),
+				),
+				AggregationArrayOperatorsUser(
+					_id = someValuesFalseId,
+					booleans = listOf(true, false),
+					values = emptyList(),
+				),
+			)
+
+			val results = arrayOperatorsCollection().aggregate()
+				.set {
+					AggregationArrayOperatorsResult::result set AggregationArrayOperatorsUser::booleans.all()
+				}
+				.toList()
+			val resultsById = results.associateBy { it._id }
+
+			check(resultsById[allValuesTrueId]?.result == true)
+			check(resultsById[someValuesFalseId]?.result == false)
+		}
+
+		test("Reduce a literal boolean list into a single boolean with any()") {
+			val id = arrayOperatorsCollection().newId()
+			arrayOperatorsCollection().insertOne(
+				AggregationArrayOperatorsUser(
+					_id = id,
+					booleans = emptyList(),
+					values = emptyList(),
+				),
+			)
+
+			val result = arrayOperatorsCollection().aggregate()
+				.match { AggregationArrayOperatorsUser::_id eq id }
+				.set {
+					AggregationArrayOperatorsResult::result set of(listOf(false, true)).any()
+				}
+				.first()
+
+			check(result.result)
+		}
+
+		test("Reduce an arbitrary list into a boolean with none()") {
+			val noValuesAboveThreeId = arrayOperatorsCollection().newId()
+			val someValuesAboveThreeId = arrayOperatorsCollection().newId()
+
+			arrayOperatorsCollection().insertMany(
+				AggregationArrayOperatorsUser(
+					_id = noValuesAboveThreeId,
+					booleans = emptyList(),
+					values = listOf(1, 2),
+				),
+				AggregationArrayOperatorsUser(
+					_id = someValuesAboveThreeId,
+					booleans = emptyList(),
+					values = listOf(1, 4),
+				),
+			)
+
+			val results = arrayOperatorsCollection().aggregate()
+				.set {
+					AggregationArrayOperatorsResult::result set AggregationArrayOperatorsUser::values.none { it gt 3 }
+				}
+				.toList()
+			val resultsById = results.associateBy { it._id }
+
+			check(resultsById[noValuesAboveThreeId]?.result == true)
+			check(resultsById[someValuesAboveThreeId]?.result == false)
+		}
 	}
 
 	test("Aggregate with match") {

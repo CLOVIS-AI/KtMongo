@@ -33,10 +33,184 @@ val ArrayValueOperatorsTest by multiContextSuite {
 
 	class Target(
 		val numbers: List<Int>,
+		val booleans: List<Boolean>,
 		val users: List<User>,
 		val results: List<Any>,
 		val result: Double,
+		val booleanResult: Boolean,
 	)
+
+	suite($$"$allElementsTrue") {
+		test("Usage with a list of booleans") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::booleans.all()
+				}
+				.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$allElementsTrue": ["$booleans"]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.all { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$allElementsTrue": [
+										{
+											"$map": {
+												"input": "$numbers",
+												"as": "this",
+												"in": {
+													"$gt": ["$$this", {"$literal": 3}]
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
+		test("Usage with a literal list") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set listOf(true, false, true).all()
+				}
+				.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$allElementsTrue": [
+										{"$literal": [true, false, true]}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+	}
+
+	suite($$"$anyElementTrue") {
+		test("Usage with a list of booleans") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::booleans.any()
+				}
+				.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$anyElementTrue": ["$booleans"]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.any { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$anyElementTrue": [
+										{
+											"$map": {
+												"input": "$numbers",
+												"as": "this",
+												"in": {
+													"$gt": ["$$this", {"$literal": 3}]
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+	}
+
+	suite("none") {
+		test("Usage with a list of booleans") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::booleans.none()
+				}
+				.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$not": [
+										{
+											"$anyElementTrue": ["$booleans"]
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.none { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$not": [
+										{
+											"$anyElementTrue": [
+												{
+													"$map": {
+														"input": "$numbers",
+														"as": "this",
+														"in": {
+															"$gt": ["$$this", {"$literal": 3}]
+														}
+													}
+												}
+											]
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+	}
 
 	suite($$"$filter") {
 		test("Usage with a list of integers") {

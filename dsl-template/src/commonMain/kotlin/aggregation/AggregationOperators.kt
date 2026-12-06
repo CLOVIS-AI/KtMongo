@@ -103,7 +103,9 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  *
  * Array operators:
  * - [`$arrayElemAt`][ValueOperators.get]
+ * - [`$allElementsTrue`][ArrayValueOperators.all]
  * - [`$avg`][ArrayValueOperators.average]
+ * - [`$anyElementTrue`][ArrayValueOperators.any]
  * - [`$filter`][ArrayValueOperators.filter]
  * - [`$firstN`][ArrayValueOperators.take]
  * - [`$lastN`][ArrayValueOperators.takeLast]

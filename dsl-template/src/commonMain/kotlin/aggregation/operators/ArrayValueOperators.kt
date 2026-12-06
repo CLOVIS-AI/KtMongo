@@ -646,5 +646,196 @@ interface ArrayValueOperators : ValueOperators {
 	}
 
 	// endregion
+	// region $allElementsTrue and $anyElementTrue
 
+	/**
+	 * Returns `true` if all elements of this array are true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allFeaturesEnabled") set User::enabledFeatures.all()
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/allElementsTrue/)
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.all(): Value<Context, Boolean> =
+		BooleanArrayValueOperator(this, "\$allElementsTrue", context)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).all()
+
+	/**
+	 * Returns `true` if any element of this array is true.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("anyFeatureEnabled") set User::enabledFeatures.any()
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/anyElementTrue/)
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.any(): Value<Context, Boolean> =
+		BooleanArrayValueOperator(this, "\$anyElementTrue", context)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).any()
+
+	/**
+	 * Returns `true` if no element of this array is true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFeatureEnabled") set User::enabledFeatures.none()
+	 *     }
+	 * ```
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.none(): Value<Context, Boolean> =
+		BooleanArrayNoneValueOperator(this, context)
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).none()
+
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> Value<Context, Collection<T>>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		MapValueOperator(
+			input = this,
+			transform = PredicateEvaluator(context).predicate(ThisValue("this", context)),
+			variableName = "this",
+			context = context,
+		)
+
+	@LowLevelApi
+	private class BooleanArrayValueOperator<Context : Any>(
+		private val input: Value<Context, Collection<Boolean>>,
+		private val operatorName: String,
+		context: BsonContext,
+	) : AbstractValue<Context, Boolean>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				writeArray(operatorName) {
+					input.writeTo(this)
+				}
+			}
+		}
+	}
+
+	@LowLevelApi
+	private class BooleanArrayNoneValueOperator<Context : Any>(
+		private val input: Value<Context, Collection<Boolean>>,
+		context: BsonContext,
+	) : AbstractValue<Context, Boolean>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				writeArray("\$not") {
+					writeDocument {
+						writeArray("\$anyElementTrue") {
+							input.writeTo(this)
+						}
+					}
+				}
+			}
+		}
+	}
+
+	// endregion
 }
