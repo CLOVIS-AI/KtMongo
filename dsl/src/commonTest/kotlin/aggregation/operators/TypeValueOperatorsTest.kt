@@ -37,6 +37,10 @@ val TypeValueOperatorsTest by multiContextSuite {
 		val foo: Int,
 	)
 
+	class StringSizeTarget(
+		val text: String?,
+	)
+
 	test($$"$type") {
 		TestPipeline<Target>()
 			.project {
@@ -93,6 +97,23 @@ val TypeValueOperatorsTest by multiContextSuite {
 							}
 						}
 					}
+				]
+			""".trimIndent()
+	}
+
+	test($$"$binarySize") {
+		TestPipeline<StringSizeTarget>()
+			.project {
+				Field.unsafe<Int?>("textLength") set StringSizeTarget::text.binarySize
+			} shouldBeBson $$"""
+				[
+					{
+						"$project": {
+							"textLength": {
+								"$binarySize": "$text"
+							}
+						}
+				}
 				]
 			""".trimIndent()
 	}
