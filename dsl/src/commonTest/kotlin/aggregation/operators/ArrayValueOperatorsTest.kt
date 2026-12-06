@@ -100,6 +100,30 @@ val ArrayValueOperatorsTest by multiContextSuite {
 		}
 	}
 
+	suite("none") {
+		test("Usage with a list of booleans") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::booleans.none()
+				}
+				.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$not": [
+										{
+											"$anyElementTrue": ["$booleans"]
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+	}
+
 	suite($$"$filter") {
 		test("Usage with a list of integers") {
 			TestPipeline<Target>()

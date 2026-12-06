@@ -3012,6 +3012,101 @@ interface ArrayValueOperators : ValueOperators {
 	fun Collection<Boolean>.any(): Value<Any, Boolean> =
 		of(this).any()
 
+	/**
+	 * Returns `true` if no element of this array is true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFeatureEnabled") set User::enabledFeatures.none()
+	 *     }
+	 * ```
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.none(): Value<Context, Boolean> =
+		BooleanArrayNoneValueOperator(this, context)
+
+	/**
+	 * Returns `true` if no element of this array is true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFeatureEnabled") set User::enabledFeatures.none()
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("noneFieldReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> opensavvy.ktmongo.dsl.path.Field<Context, Collection<Boolean>>.none(): Value<Context, Boolean> =
+		of(this).none()
+
+	/**
+	 * Returns `true` if no element of this array is true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFeatureEnabled") set User::enabledFeatures.none()
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("nonePropertyReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> kotlin.reflect.KProperty1<Context, Collection<Boolean>>.none(): Value<Context, Boolean> =
+		of(this).none()
+
+	/**
+	 * Returns `true` if no element of this array is true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFeatureEnabled") set User::enabledFeatures.none()
+	 *     }
+	 * ```
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("noneResultReceiver")
+	@Suppress("INVISIBLE_REFERENCE", "INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	fun Collection<Boolean>.none(): Value<Any, Boolean> =
+		of(this).none()
+
 	@LowLevelApi
 	private class BooleanArrayValueOperator<Context : Any>(
 		private val input: Value<Context, Collection<Boolean>>,
@@ -3023,6 +3118,25 @@ interface ArrayValueOperators : ValueOperators {
 			writeDocument {
 				writeArray(operatorName) {
 					input.writeTo(this)
+				}
+			}
+		}
+	}
+
+	@LowLevelApi
+	private class BooleanArrayNoneValueOperator<Context : Any>(
+		private val input: Value<Context, Collection<Boolean>>,
+		context: BsonContext,
+	) : AbstractValue<Context, Boolean>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				writeArray("\$not") {
+					writeDocument {
+						writeArray("\$anyElementTrue") {
+							input.writeTo(this)
+						}
+					}
 				}
 			}
 		}
