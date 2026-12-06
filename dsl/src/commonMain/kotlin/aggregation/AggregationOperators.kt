@@ -104,6 +104,12 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  * - [`$multiply`][ArithmeticValueOperators.times]
  * - [`$subtract`][ArithmeticValueOperators.minus]
  *
+ * Bitwise operators:
+ * - [`$bitAnd`][BitwiseValueOperators.bitAnd]
+ * - [`$bitNot`][BitwiseValueOperators.bitNot]
+ * - [`$bitOr`][BitwiseValueOperators.bitOr]
+ * - [`$bitXor`][BitwiseValueOperators.bitXor]
+ *
  * Array operators:
  * - [`$arrayElemAt`][ValueOperators.get]
  * - [`$allElementsTrue`][ArrayValueOperators.all]
@@ -191,6 +197,7 @@ interface AggregationOperators : ValueOperators,
 	ConditionalValueOperators,
 	DateTimeValueOperators,
 	ArithmeticValueOperators,
+	BitwiseValueOperators,
 	StringValueOperators,
 	TrigonometryValueOperators,
 	TypeValueOperators
