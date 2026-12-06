@@ -675,6 +675,29 @@ interface ArrayValueOperators : ValueOperators {
 		BooleanArrayValueOperator(this, "\$allElementsTrue", context)
 
 	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).all()
+
+	/**
 	 * Returns `true` if any element of this array is true.
 	 *
 	 * An empty array returns `false`.
@@ -701,6 +724,29 @@ interface ArrayValueOperators : ValueOperators {
 		BooleanArrayValueOperator(this, "\$anyElementTrue", context)
 
 	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).any()
+
+	/**
 	 * Returns `true` if no element of this array is true.
 	 *
 	 * An empty array returns `true`.
@@ -721,6 +767,40 @@ interface ArrayValueOperators : ValueOperators {
 	@OptIn(LowLevelApi::class)
 	fun <Context : Any> Value<Context, Collection<Boolean>>.none(): Value<Context, Boolean> =
 		BooleanArrayNoneValueOperator(this, context)
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).none()
+
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> Value<Context, Collection<T>>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		MapValueOperator(
+			input = this,
+			transform = PredicateEvaluator(context).predicate(ThisValue("this", context)),
+			variableName = "this",
+			context = context,
+		)
 
 	@LowLevelApi
 	private class BooleanArrayValueOperator<Context : Any>(

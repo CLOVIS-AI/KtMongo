@@ -2902,6 +2902,105 @@ interface ArrayValueOperators : ValueOperators {
 		of(this).all()
 
 	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).all()
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("allFieldReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> opensavvy.ktmongo.dsl.path.Field<Context, Collection<T>>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).all(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("allPropertyReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> kotlin.reflect.KProperty1<Context, Collection<T>>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).all(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allScoresPositive") set Player::scores.all { it gt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("allResultReceiver")
+	@Suppress("INVISIBLE_REFERENCE", "INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> Collection<T>.all(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).all(predicate)
+
+	/**
 	 * Returns `true` if any element of this array is true.
 	 *
 	 * An empty array returns `false`.
@@ -3013,6 +3112,105 @@ interface ArrayValueOperators : ValueOperators {
 		of(this).any()
 
 	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).any()
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("anyFieldReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> opensavvy.ktmongo.dsl.path.Field<Context, Collection<T>>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).any(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("anyPropertyReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> kotlin.reflect.KProperty1<Context, Collection<T>>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).any(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `true` for any element of this array.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("hasPassingScore") set Player::scores.any { it gte 60 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("anyResultReceiver")
+	@Suppress("INVISIBLE_REFERENCE", "INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> Collection<T>.any(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).any(predicate)
+
+	/**
 	 * Returns `true` if no element of this array is true.
 	 *
 	 * An empty array returns `true`.
@@ -3106,6 +3304,141 @@ interface ArrayValueOperators : ValueOperators {
 	@OptIn(LowLevelApi::class)
 	fun Collection<Boolean>.none(): Value<Any, Boolean> =
 		of(this).none()
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	fun <Context : Any, T> Value<Context, Collection<T>>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		this.mapPredicate(predicate).none()
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("noneFieldReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> opensavvy.ktmongo.dsl.path.Field<Context, Collection<T>>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).none(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.jvm.JvmName("nonePropertyReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> kotlin.reflect.KProperty1<Context, Collection<T>>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).none(predicate)
+
+	/**
+	 * Returns `true` if [predicate] returns `false` for every element of this array.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Player(
+	 *     val scores: List<Int>,
+	 * )
+	 *
+	 * players.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("noFailingScores") set Player::scores.none { it lt 0 }
+	 *     }
+	 * ```
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("noneResultReceiver")
+	@Suppress("INVISIBLE_REFERENCE", "INAPPLICABLE_JVM_NAME")
+	fun <Context : Any, T> Collection<T>.none(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, Boolean> =
+		of(this).none(predicate)
+
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> Value<Context, Collection<T>>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		MapValueOperator(
+			input = this,
+			transform = PredicateEvaluator(context).predicate(ThisValue("this", context)),
+			variableName = "this",
+			context = context,
+		)
+
+	@kotlin.jvm.JvmName("mapPredicateFieldReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> opensavvy.ktmongo.dsl.path.Field<Context, Collection<T>>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		of(this).mapPredicate(predicate)
+
+	@kotlin.jvm.JvmName("mapPredicatePropertyReceiver")
+	@Suppress("INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> kotlin.reflect.KProperty1<Context, Collection<T>>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		of(this).mapPredicate(predicate)
+
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("mapPredicateResultReceiver")
+	@Suppress("INVISIBLE_REFERENCE", "INAPPLICABLE_JVM_NAME")
+	@OptIn(LowLevelApi::class)
+	private fun <Context : Any, T> Collection<T>.mapPredicate(
+		predicate: AggregationOperators.(Value<Any, T>) -> Value<T & Any, Boolean>,
+	): Value<Context, List<Boolean>> =
+		of(this).mapPredicate(predicate)
 
 	@LowLevelApi
 	private class BooleanArrayValueOperator<Context : Any>(

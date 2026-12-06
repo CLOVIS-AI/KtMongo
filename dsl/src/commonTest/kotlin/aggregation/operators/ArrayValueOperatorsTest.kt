@@ -59,6 +59,34 @@ val ArrayValueOperatorsTest by multiContextSuite {
 				""".trimIndent())
 		}
 
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.all { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$allElementsTrue": [
+										{
+											"$map": {
+												"input": "$numbers",
+												"as": "this",
+												"in": {
+													"$gt": ["$$this", {"$literal": 3}]
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
 		test("Usage with a literal list") {
 			TestPipeline<Target>()
 				.set {
@@ -98,6 +126,34 @@ val ArrayValueOperatorsTest by multiContextSuite {
 					]
 				""".trimIndent())
 		}
+
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.any { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$anyElementTrue": [
+										{
+											"$map": {
+												"input": "$numbers",
+												"as": "this",
+												"in": {
+													"$gt": ["$$this", {"$literal": 3}]
+												}
+											}
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
 	}
 
 	suite("none") {
@@ -114,6 +170,38 @@ val ArrayValueOperatorsTest by multiContextSuite {
 									"$not": [
 										{
 											"$anyElementTrue": ["$booleans"]
+										}
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+		}
+
+		test("Usage with a predicate") {
+			TestPipeline<Target>()
+				.set {
+					Target::booleanResult set Target::numbers.none { it gt 3 }
+				}
+				.shouldBeBson($$$"""
+					[
+						{
+							"$set": {
+								"booleanResult": {
+									"$not": [
+										{
+											"$anyElementTrue": [
+												{
+													"$map": {
+														"input": "$numbers",
+														"as": "this",
+														"in": {
+															"$gt": ["$$this", {"$literal": 3}]
+														}
+													}
+												}
+											]
 										}
 									]
 								}
