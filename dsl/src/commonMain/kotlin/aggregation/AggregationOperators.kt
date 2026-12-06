@@ -164,6 +164,7 @@ import opensavvy.ktmongo.dsl.query.FilterQuery
  * - [`$asin`][TrigonometryValueOperators.asin]
  * - [`$asinh`][TrigonometryValueOperators.asinh]
  * - [`$atan`][TrigonometryValueOperators.atan]
+ * - [`$atan2`][TrigonometryValueOperators.atan2]
  * - [`$atanh`][TrigonometryValueOperators.atanh]
  * - [`$cos`][TrigonometryValueOperators.cos]
  * - [`$cosh`][TrigonometryValueOperators.cosh]

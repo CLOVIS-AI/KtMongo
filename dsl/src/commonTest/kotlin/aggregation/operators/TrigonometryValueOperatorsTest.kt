@@ -235,6 +235,27 @@ val TrigonometryValueOperatorsTest by multiContextSuite {
 				""".trimIndent())
 	}
 
+	test($$"$atan2") {
+		TestPipeline<Target>()
+			.set {
+				Target::c set atan2(Target::a, Target::b)
+			}
+			.shouldBeBson($$"""
+					[
+						{
+							"$set": {
+								"c": {
+									"$atan2": [
+										"$a",
+										"$b"
+									]
+								}
+							}
+						}
+					]
+				""".trimIndent())
+	}
+
 	test($$"$atanh") {
 		TestPipeline<Target>()
 			.set {

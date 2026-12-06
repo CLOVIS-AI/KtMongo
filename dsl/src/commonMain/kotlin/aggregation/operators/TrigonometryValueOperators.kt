@@ -2316,6 +2316,553 @@ interface TrigonometryValueOperators : ValueOperators {
 		atan(of(value))
 
 	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@OptIn(LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: Value<Context, Result>,
+		x: Value<Context, Result>,
+	): Value<Context, Result> =
+		Atan2TrigonometryOperator(context, y, x)
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByValueByField")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: Value<Context, Result>,
+		x: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+	): Value<Context, Result> =
+		atan2(y, of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByValueByProperty")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: Value<Context, Result>,
+		x: kotlin.reflect.KProperty1<Context, Result>,
+	): Value<Context, Result> =
+		atan2(y, of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: Value<Context, Result>,
+		x: Result,
+	): Value<Context, Result> =
+		atan2(y, of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByFieldByValue")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+		x: Value<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), x)
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByFieldByField")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+		x: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByFieldByProperty")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+		x: kotlin.reflect.KProperty1<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("atan2ByFieldByResult")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+		x: Result,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByPropertyByValue")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: kotlin.reflect.KProperty1<Context, Result>,
+		x: Value<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), x)
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByPropertyByField")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: kotlin.reflect.KProperty1<Context, Result>,
+		x: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.jvm.JvmName("atan2ByPropertyByProperty")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE")
+	fun <Context : Any, @kotlin.internal.OnlyInputTypes Result : Number?> atan2(
+		y: kotlin.reflect.KProperty1<Context, Result>,
+		x: kotlin.reflect.KProperty1<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("atan2ByPropertyByResult")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: kotlin.reflect.KProperty1<Context, Result>,
+		x: Result,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: Result,
+		x: Value<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), x)
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("atan2ByResultByField")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: Result,
+		x: opensavvy.ktmongo.dsl.path.Field<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@kotlin.jvm.JvmName("atan2ByResultByProperty")
+	@OptIn(LowLevelApi::class)
+	@Suppress("INAPPLICABLE_JVM_NAME", "INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: Result,
+		x: kotlin.reflect.KProperty1<Context, Result>,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
+	 * The inverse tangent (arc tangent) of `y / x`, in radians.
+	 *
+	 * - If either value is `null`, the result is `null`.
+	 * - If either value is `NaN`, the result is `NaN`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class Triangle(
+	 *     val sideA: Double,
+	 *     val sideB: Double,
+	 *     val angleA: Double,
+	 * )
+	 *
+	 * collection.aggregate()
+	 *     .set {
+	 *         Triangle::angleA set atan2(of(Triangle::sideB), of(Triangle::sideA))
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/atan2/)
+	 */
+	@kotlin.internal.LowPriorityInOverloadResolution
+	@OptIn(LowLevelApi::class)
+	@Suppress("INVISIBLE_REFERENCE", "WRONG_MODIFIER_CONTAINING_DECLARATION")
+	final inline fun <Context : Any, @kotlin.internal.OnlyInputTypes reified Result : Number?> atan2(
+		y: Result,
+		x: Result,
+	): Value<Context, Result> =
+		atan2(of(y), of(x))
+
+	/**
 	 * The inverse hyperbolic tangent (hyperbolic arc tangent) of a value, in radians.
 	 *
 	 * The value must be in the range `-1..1`.
@@ -3318,6 +3865,23 @@ interface TrigonometryValueOperators : ValueOperators {
 			writeDocument {
 				write("$$operatorName") {
 					value.writeTo(this)
+				}
+			}
+		}
+	}
+
+	@OptIn(LowLevelApi::class)
+	private class Atan2TrigonometryOperator<Context : Any, T>(
+		context: BsonContext,
+		private val y: Value<Context, T>,
+		private val x: Value<Context, T>,
+	) : AbstractValue<Context, T>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				writeArray("\$atan2") {
+					y.writeTo(this)
+					x.writeTo(this)
 				}
 			}
 		}
