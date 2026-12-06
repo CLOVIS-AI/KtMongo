@@ -646,5 +646,75 @@ interface ArrayValueOperators : ValueOperators {
 	}
 
 	// endregion
+	// region $allElementsTrue and $anyElementTrue
 
+	/**
+	 * Returns `true` if all elements of this array are true.
+	 *
+	 * An empty array returns `true`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("allFeaturesEnabled") set User::enabledFeatures.all()
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/allElementsTrue/)
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.all(): Value<Context, Boolean> =
+		BooleanArrayValueOperator(this, "\$allElementsTrue", context)
+
+	/**
+	 * Returns `true` if any element of this array is true.
+	 *
+	 * An empty array returns `false`.
+	 *
+	 * ### Example
+	 *
+	 * ```kotlin
+	 * class User(
+	 *     val enabledFeatures: List<Boolean>,
+	 * )
+	 *
+	 * users.aggregate()
+	 *     .project {
+	 *         Field.unsafe<Boolean>("anyFeatureEnabled") set User::enabledFeatures.any()
+	 *     }
+	 * ```
+	 *
+	 * ### External resources
+	 *
+	 * - [Official documentation](https://www.mongodb.com/docs/manual/reference/operator/aggregation/anyElementTrue/)
+	 */
+	@OptIn(LowLevelApi::class)
+	fun <Context : Any> Value<Context, Collection<Boolean>>.any(): Value<Context, Boolean> =
+		BooleanArrayValueOperator(this, "\$anyElementTrue", context)
+
+	@LowLevelApi
+	private class BooleanArrayValueOperator<Context : Any>(
+		private val input: Value<Context, Collection<Boolean>>,
+		private val operatorName: String,
+		context: BsonContext,
+	) : AbstractValue<Context, Boolean>(context) {
+
+		override fun write(writer: BsonValueWriter) = with(writer) {
+			writeDocument {
+				writeArray(operatorName) {
+					input.writeTo(this)
+				}
+			}
+		}
+	}
+
+	// endregion
 }
